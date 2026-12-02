@@ -9,7 +9,6 @@ import type { Point } from './collision';
 import type { SceneId } from './interactions';
 import { paint } from './palette';
 import { useInput } from './useInput';
-import type { HeldKeys } from './useInput';
 
 const finish = (color: string, roughness = 0.84) => new MeshStandardMaterial({ color, roughness, metalness: 0 });
 const cloth = finish(paint.roof);
@@ -55,7 +54,7 @@ function prepareCharacter(root: Object3D, clips: AnimationClip[]): CharacterVisu
   return { object: wrapper, mixer, idle, walk };
 }
 
-export function Player({ position, spawn, scene, enabled, touchHeld }: { position: MutableRefObject<Point>; spawn: Point; scene: SceneId; enabled: boolean; touchHeld: MutableRefObject<HeldKeys> }) {
+export function Player({ position, spawn, scene, enabled, touchMovement }: { position: MutableRefObject<Point>; spawn: Point; scene: SceneId; enabled: boolean; touchMovement: MutableRefObject<Point> }) {
   const model = useRef<Group>(null);
   const body = useRef<Group>(null);
   const leftArm = useRef<Group>(null);
@@ -109,10 +108,10 @@ export function Player({ position, spawn, scene, enabled, touchHeld }: { positio
 
   useFrame((_, delta) => {
     const held = keys.current;
-    const touch = touchHeld.current;
+    const touch = touchMovement.current;
     const input = enabled ? {
-      x: Number(held.right || touch.right) - Number(held.left || touch.left),
-      z: Number(held.down || touch.down) - Number(held.up || touch.up),
+      x: Number(held.right) - Number(held.left) + touch.x,
+      z: Number(held.down) - Number(held.up) + touch.z,
     } : { x: 0, z: 0 };
     const before = position.current;
     if (enabled) {

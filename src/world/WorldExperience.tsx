@@ -7,7 +7,6 @@ import { WorldCanvas } from './WorldCanvas';
 import { northLookout, observatorySpawn, townReturnSpawn, townSpawn } from './collision';
 import type { Point } from './collision';
 import type { Anchor, PanelId, SceneId } from './interactions';
-import type { HeldKeys } from './useInput';
 
 type Transition = 'idle' | 'cover' | 'reveal';
 const guideDismissedKey = 'twilight-town-guide-dismissed';
@@ -40,7 +39,7 @@ export default function WorldExperience({ onExit, onFatalError }: { onExit: () =
   const worldMain = useRef<HTMLElement>(null);
   const lookoutReturn = useRef<HTMLButtonElement>(null);
   const pendingScene = useRef<SceneId | null>(null);
-  const touchHeld = useRef<HeldKeys>({ up: false, down: false, left: false, right: false });
+  const touchMovement = useRef<Point>({ x: 0, z: 0 });
   const controlsEnabled = activePanel === null && transition === 'idle' && !lookoutActive;
 
   const handleNearestChange = useCallback((next: Anchor | null) => {
@@ -123,7 +122,7 @@ export default function WorldExperience({ onExit, onFatalError }: { onExit: () =
 
   return <>
     <main id="main-content" className={`world-view ${scene === 'observatory' ? 'interior' : ''} ${guideOpen ? '' : 'guide-closed'} ${lookoutActive ? 'lookout-mode' : ''}`} ref={worldMain} tabIndex={-1}>
-      <WorldCanvas scene={scene} spawn={spawn} enabled={controlsEnabled} touchHeld={touchHeld}
+      <WorldCanvas scene={scene} spawn={spawn} enabled={controlsEnabled} touchMovement={touchMovement}
         lookoutActive={lookoutActive && scene === 'town' && activePanel === null}
         onNearestChange={handleNearestChange} onOpenPanel={activateAnchor}
         onAssetError={() => setAssetError(true)} onMoonAssetError={() => setMoonAssetFailed(true)} onFatalError={onFatalError} />
@@ -138,11 +137,11 @@ export default function WorldExperience({ onExit, onFatalError }: { onExit: () =
         <p className="eyebrow">{portfolio.worldIntro[scene].eyebrow}</p>
         <h1>{portfolio.worldIntro[scene].title}</h1>
         <p className="keyboard-guide">{portfolio.worldIntro[scene].description}</p>
-        <p className="touch-guide">Use the direction pad to walk. Tap Interact near {scene === 'town' ? 'a landmark' : 'the telescope or door'}.</p>
+        <p className="touch-guide">Drag the joystick to walk. Tap Interact near {scene === 'town' ? 'a landmark' : 'the telescope or door'}.</p>
         {assetError && <p role="status">Scene detail failed to load. Landmarks and interactions remain available.</p>}
         <button type="button" className="primary-button" onClick={onExit}>View portfolio</button>
       </div> : <button type="button" className="world-guide-reopen" onClick={showGuide}>Show town guide</button>}
-      {controlsEnabled && <><Hud nearest={nearest} /><TouchControls held={touchHeld} nearest={nearest} onInteract={activateAnchor} /></>}
+      {controlsEnabled && <><Hud nearest={nearest} /><TouchControls movement={touchMovement} nearest={nearest} onInteract={activateAnchor} /></>}
       <div className={`scene-fade ${transition}`} aria-hidden="true" onTransitionEnd={handleFadeEnd} />
     </main>
     <ProjectDialog panel={activePanel} onDismiss={() => setActivePanel(null)} />

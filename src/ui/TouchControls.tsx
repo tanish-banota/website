@@ -1,54 +1,66 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MutableRefObject, PointerEvent } from 'react';
+import type { Point } from '../world/collision';
 import type { Anchor } from '../world/interactions';
-import type { HeldKeys } from '../world/useInput';
 
-type Direction = keyof HeldKeys;
-
-const directions: { direction: Direction; symbol: string; label: string }[] = [
-  { direction: 'up', symbol: '↑', label: 'Move up' },
-  { direction: 'left', symbol: '←', label: 'Move left' },
-  { direction: 'down', symbol: '↓', label: 'Move down' },
-  { direction: 'right', symbol: '→', label: 'Move right' },
-];
-
-export function TouchControls({ held, nearest, onInteract }: {
-  held: MutableRefObject<HeldKeys>;
+export function TouchControls({ movement, nearest, onInteract }: {
+  movement: MutableRefObject<Point>;
   nearest: Anchor | null;
   onInteract: (anchor: Anchor) => void;
 }) {
-  useEffect(() => {
-    const clear = () => {
-      held.current.up = false;
-      held.current.down = false;
-      held.current.left = false;
-      held.current.right = false;
-    };
-    window.addEventListener('blur', clear);
-    document.addEventListener('visibilitychange', clear);
-    return () => {
-      window.removeEventListener('blur', clear);
-      document.removeEventListener('visibilitychange', clear);
-      clear();
-    };
-  }, [held]);
+  const activePointer = useRef<number | null>(null);
+  const [thumb, setThumb] = useState({ x: 0, y: 0 });
 
-  const press = (event: PointerEvent<HTMLButtonElement>, direction: Direction) => {
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    held.current[direction] = true;
+  const reset = useCallback(() => {
+    activePointer.current = null;
+    movement.current = { x: 0, z: 0 };
+    setThumb({ x: 0, y: 0 });
+  }, [movement]);
+
+  useEffect(() => {
+    window.addEventListener('blur', reset);
+    document.addEventListener('visibilitychange', reset);
+    return () => {
+      window.removeEventListener('blur', reset);
+      document.removeEventListener('visibilitychange', reset);
+      reset();
+    };
+  }, [reset]);
+
+  const update = (event: PointerEvent<HTMLButtonElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const dx = event.clientX - (bounds.left + bounds.width / 2);
+    const dy = event.clientY - (bounds.top + bounds.height / 2);
+    const distance = Math.hypot(dx, dy);
+    const travel = bounds.width * 0.29;
+    const clamped = Math.min(distance, travel);
+    const factor = distance ? clamped / distance : 0;
+    setThumb({ x: dx * factor, y: dy * factor });
+    const strength = Math.max(0, (clamped / travel - 0.12) / 0.88);
+    movement.current = distance ? { x: dx / distance * strength, z: dy / distance * strength } : { x: 0, z: 0 };
   };
-  const release = (direction: Direction) => { held.current[direction] = false; };
+
+  const start = (event: PointerEvent<HTMLButtonElement>) => {
+    if (activePointer.current !== null) return;
+    event.preventDefault();
+    activePointer.current = event.pointerId;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    update(event);
+  };
+  const move = (event: PointerEvent<HTMLButtonElement>) => {
+    if (activePointer.current === event.pointerId) update(event);
+  };
+  const stop = (event: PointerEvent<HTMLButtonElement>) => {
+    if (activePointer.current === event.pointerId) reset();
+  };
 
   return <div className="touch-controls">
-    <div className="touch-pad">
-      {directions.map(({ direction, symbol, label }) => <button key={direction} type="button"
-        className={`touch-direction touch-${direction}`} aria-label={label}
-        onPointerDown={(event) => press(event, direction)}
-        onPointerUp={() => release(direction)}
-        onPointerCancel={() => release(direction)}
-        onLostPointerCapture={() => release(direction)}>{symbol}</button>)}
-    </div>
+    <button type="button" className="touch-joystick" aria-label="Move with joystick"
+      onPointerDown={start} onPointerMove={move} onPointerUp={stop}
+      onPointerCancel={stop} onLostPointerCapture={stop}>
+      <span className="touch-joystick-ring" aria-hidden="true" />
+      <span className="touch-joystick-thumb" style={{ transform: `translate(${thumb.x}px, ${thumb.y}px)` }} aria-hidden="true" />
+    </button>
     <button type="button" className="touch-interact" disabled={!nearest}
       onClick={() => { if (nearest) onInteract(nearest); }}>Interact</button>
   </div>;
