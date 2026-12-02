@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef } from 'react';
+import type { MutableRefObject } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { useFrame } from '@react-three/fiber';
 import { OrthographicCamera } from '@react-three/drei';
@@ -19,6 +20,7 @@ import { AmbientFoliage } from './AmbientFoliage';
 import { LookoutMoon } from './LookoutMoon';
 import { LookoutHorizon } from './LookoutHorizon';
 import { townCameraZoom } from './townCamera';
+import type { HeldKeys } from './useInput';
 
 const TownSource = lazy(() => import('./Town').then((module) => ({ default: module.Town })));
 const ObservatorySource = lazy(() => import('./Observatory').then((module) => ({ default: module.Observatory })));
@@ -107,10 +109,11 @@ function SceneCamera({ scene, spawn }: { scene: SceneId; spawn: Point }) {
   );
 }
 
-export function WorldCanvas({ scene, spawn, enabled, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onMoonAssetError, onFatalError }: {
+export function WorldCanvas({ scene, spawn, enabled, touchHeld, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onMoonAssetError, onFatalError }: {
   scene: SceneId;
   spawn: Point;
   enabled: boolean;
+  touchHeld: MutableRefObject<HeldKeys>;
   lookoutActive: boolean;
   onNearestChange: (anchor: Anchor | null) => void;
   onOpenPanel: (anchor: Anchor) => void;
@@ -185,7 +188,7 @@ export function WorldCanvas({ scene, spawn, enabled, lookoutActive, onNearestCha
             <SketchfabMoon position={[northLookout.x, 15.3, lookoutMoonZ]} />
           </Suspense>
         </AssetBoundary>}
-        <Player position={playerPosition} spawn={spawn} scene={scene} enabled={enabled} />
+        <Player position={playerPosition} spawn={spawn} scene={scene} enabled={enabled} touchHeld={touchHeld} />
         <FollowCamera position={playerPosition} spawn={spawn} scene={scene} lookoutActive={lookoutActive} />
         <InteractionTracker
           position={playerPosition}

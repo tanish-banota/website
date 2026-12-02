@@ -85,7 +85,7 @@ export default function App() {
         </nav>
       <div className="view-control">
         <ViewSwitch isWorld={isWorld} onPortfolio={showPortfolio} onExplore={explore} />
-        <span className="explore-note">Town exploration needs a keyboard.</span>
+        <span className="explore-note">Explore with a keyboard or touch controls.</span>
       </div>
     </header> : <div className="world-view-switch">
       <ViewSwitch isWorld={isWorld} onPortfolio={showPortfolio} onExplore={explore} />

@@ -56,15 +56,9 @@ export const portfolio: PortfolioData = {
   },
   projects: [
     {
-      id: 'event-finder',
-      title: 'Event Finder',
-      summary: 'A Rutgers campus event discovery app with a searchable, tag-filtered event feed and event pages.',
-      links: [{ label: 'GitHub', href: 'https://github.com/tanish-banota/RTSWEPROJECT' }],
-    },
-    {
       id: 'tranquility-base',
       title: 'Tranquility Base',
-      summary: 'A lunar south-pole landing-site explorer that visualizes terrain, sunlight, and Earth visibility in 3D and compares alternative sites and dates against mission constraints.',
+      summary: 'A lunar south-pole landing-site explorer with NASA terrain and ephemeris data, interactive 3D views, and a fast search across 5,000 candidate sites. Gemini turns natural-language mission requirements into constraints and explains the results.',
       links: [
         { label: 'Live demo', href: 'https://tranquility-base.rohansh2017.workers.dev' },
         { label: 'GitHub', href: 'https://github.com/rohansh2017/Space-Apps-2026' },
@@ -73,31 +67,26 @@ export const portfolio: PortfolioData = {
     {
       id: 'scarlet-exchange',
       title: 'Scarlet Exchange',
-      summary: 'A Rutgers-themed play-money prediction market for campus questions, with YES/NO shares, changing prices, and market settlement.',
+      summary: 'A campus prediction market for virtual YES/NO shares on Rutgers bus and sports outcomes, with LMSR pricing, live charts, and automated bus-market settlement.',
       links: [{ label: 'GitHub', href: 'https://github.com/Nirmit651/HackRU2026' }],
+    },
+    {
+      id: 'event-finder',
+      title: 'Event Finder',
+      summary: 'A Rutgers campus event discovery app with a searchable, tag-filtered event feed and event pages.',
+      links: [{ label: 'GitHub', href: 'https://github.com/tanish-banota/RTSWEPROJECT' }],
     },
   ],
   experience: [
     {
-      id: 'research',
-      area: 'Research Assistant',
-      organization: 'Rutgers University',
-      dates: 'Mar 2026 – Aug 2026',
-      details: [
-        'Investigated how introductory computer science students perceived predictive-model-based interventions for identifying and supporting at-risk students.',
-        'Analyzed CS1 student interviews about help-seeking, emotional responses, and instructor outreach; coded transcripts in NVivo 14 using hybrid deductive–inductive thematic analysis.',
-        'Refined coding schemes, identified recurring themes, reconciled coding differences, and achieved inter-rater agreement of κ ≥ 0.85.',
-      ],
-    },
-    {
       id: 'teaching',
-      area: 'Teaching Assistant Trainee',
+      area: 'Teaching Assistant',
       organization: 'Rutgers University · CS111 & CS112',
       dates: 'Aug 2026 – Present',
       details: [
-        'Trained to support CS111 and CS112 instruction, assisting students with debugging, programming concepts, and assignments.',
-        'Created and refactored coding assignments to reinforce programming concepts and problem-solving strategies.',
-        'Developed explanations of programming concepts and adapted instruction for students with different levels of experience and learning needs.',
+        'Supported CS111 and CS112 instruction (around 800 students per course), assisting with debugging, programming concepts, and assignments while emphasizing computational thinking and problem solving.',
+        'Created and refactored student coding assignments to reinforce core programming concepts and effective problem-solving strategies.',
+        'Provided technical guidance by explaining programming concepts and adapting instruction to students with varied experience and learning needs.',
       ],
     },
     {
@@ -106,9 +95,20 @@ export const portfolio: PortfolioData = {
       organization: 'Undergraduate Student Alliance of Computer Scientists (USACS)',
       dates: 'Jul 2026 – Present',
       details: [
-        'Increased attendance at USACS education events by 40% through event planning, outreach, and content shaped around student interests.',
-        'Planned educational and career-development events focused on technical skills, internship preparation, and professional development.',
-        'Organized student events and built relationships with USACS alumni and industry professionals to offer mentorship and career guidance.',
+        'Increased attendance at USACS education events by 40% through targeted event planning, student outreach, and content aligned with student interests and educational needs.',
+        'Planned educational and career-development events focused on technical skills, internship preparation, and professional development for computer science students.',
+        'Organized student-focused events and built relationships with USACS alumni and industry professionals to provide mentorship, career guidance, and internship preparation opportunities.',
+      ],
+    },
+    {
+      id: 'research',
+      area: 'Research Assistant',
+      organization: 'Rutgers University',
+      dates: 'Mar 2026 – Aug 2026',
+      details: [
+        'Investigated student perceptions of predictive-model-based interventions designed to identify and support at-risk students in introductory computer science courses.',
+        'Analyzed CS1 interview data on help-seeking, emotional responses, and instructor outreach; coded transcripts in NVivo 14 using hybrid deductive–inductive thematic analysis.',
+        'Refined coding schemes, identified recurring themes, reconciled coding differences, and achieved inter-rater agreement of κ ≥ 0.85.',
       ],
     },
   ],

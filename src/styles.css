@@ -54,3 +54,28 @@
 @media(max-width:650px){.interaction-prompt,.world-view.guide-closed .interaction-prompt{top:5.25rem;bottom:auto;left:var(--world-inset);transform:none}.world-overlay{width:calc(100% - 2 * var(--world-inset))}}
 .world-view:not(.interior)::before{opacity:.42;animation-duration:9s}
 @keyframes starlight{to{opacity:.35}}
+
+/* Touch controls stay at the playfield edges and leave the center visible. */
+.touch-controls,.touch-guide{display:none}
+@media(pointer:coarse){
+  .touch-controls{position:absolute;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));left:max(1rem,env(safe-area-inset-left));display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;pointer-events:none}
+  .touch-controls button{display:grid;place-items:center;border:1px solid #edbc70b8;background:#263750e8;color:#f3ebdd;box-shadow:0 6px 18px #17122380;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  .touch-controls button:active{background:#edbc70;color:#263750}
+  .touch-pad{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,50px);gap:5px;touch-action:none}
+  .touch-direction{border-radius:9px;font-size:1.5rem;font-weight:700}
+  .touch-up{grid-column:2;grid-row:1}.touch-left{grid-column:1;grid-row:2}.touch-down{grid-column:2;grid-row:2}.touch-right{grid-column:3;grid-row:2}
+  .touch-interact{width:86px;height:64px;border-radius:12px;font-size:.85rem;font-weight:800}
+  .touch-controls .touch-interact:disabled{opacity:.5}
+  .keyboard-guide{display:none}.touch-guide{display:block}
+  .interaction-prompt{top:5.25rem;bottom:auto;left:var(--world-inset);transform:none}
+  .world-view.guide-closed .interaction-prompt{top:8.75rem}
+  .world-view:not(.guide-closed) .interaction-prompt{display:none}
+  .interaction-prompt kbd{display:none}
+  .world-guide-reopen{top:5.25rem;bottom:auto;left:var(--world-inset)}
+  .world-overlay{top:5.25rem;bottom:auto;max-height:calc(100svh - 15rem)}
+}
+@media(pointer:coarse) and (max-height:620px){
+  .world-overlay{max-height:calc(100svh - 13rem)}
+  .touch-pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
+  .touch-interact{height:55px}
+}
