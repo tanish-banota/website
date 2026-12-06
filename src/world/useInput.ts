@@ -1,21 +1,24 @@
 import { useEffect, useRef } from 'react';
 import type { MutableRefObject } from 'react';
 
-export type HeldKeys = { up: boolean; down: boolean; left: boolean; right: boolean };
+export type HeldKeys = { up: boolean; down: boolean; left: boolean; right: boolean; sprint: boolean };
 
 export function isUiTarget(target: EventTarget | null): boolean {
   return target instanceof Element && Boolean(target.closest('input, textarea, select, button, a, [contenteditable], dialog'));
 }
 
 export function useInput(enabled: boolean): MutableRefObject<HeldKeys> {
-  const held = useRef<HeldKeys>({ up: false, down: false, left: false, right: false });
+  const held = useRef<HeldKeys>({ up: false, down: false, left: false, right: false, sprint: false });
 
   useEffect(() => {
+    const shifts = new Set<string>();
     const clear = () => {
       held.current.up = false;
       held.current.down = false;
       held.current.left = false;
       held.current.right = false;
+      held.current.sprint = false;
+      shifts.clear();
     };
     if (!enabled) {
       clear();
@@ -28,6 +31,13 @@ export function useInput(enabled: boolean): MutableRefObject<HeldKeys> {
         return;
       }
       const key = event.key.toLowerCase();
+      if (key === 'shift') {
+        const code = event.code || (event.location === 2 ? 'ShiftRight' : 'ShiftLeft');
+        if (pressed) shifts.add(code);
+        else shifts.delete(code);
+        held.current.sprint = shifts.size > 0;
+        return;
+      }
       const direction = key === 'w' || key === 'arrowup' ? 'up'
         : key === 's' || key === 'arrowdown' ? 'down'
           : key === 'a' || key === 'arrowleft' ? 'left'

@@ -10,6 +10,7 @@ export type Obstacle = Rect | Circle;
 
 export const PLAYER_RADIUS = 0.3;
 export const WALK_SPEED = 3;
+export const SPRINT_MULTIPLIER = 2;
 export const MAX_FRAME_DELTA = 0.033;
 
 // Walkable ground has authored bounds; decorative terrain extends beyond it.
@@ -51,15 +52,21 @@ export function blocked(x: number, z: number, radius: number, obstacles: Obstacl
   });
 }
 
-export function moveOnGround(position: Point, input: Point, delta: number, obstacles: Obstacle[], bounds: Rect, radius = PLAYER_RADIUS): Point {
+export function moveOnGround(position: Point, input: Point, delta: number, obstacles: Obstacle[], bounds: Rect, radius = PLAYER_RADIUS, speedMultiplier = 1): Point {
   const length = Math.hypot(input.x, input.z);
   if (length === 0 || delta <= 0) return position;
 
-  const step = WALK_SPEED * Math.min(delta, MAX_FRAME_DELTA) / Math.max(1, length);
+  // Normalize before applying sprint, retaining analog joystick magnitudes.
+  const distance = WALK_SPEED * Math.min(delta, MAX_FRAME_DELTA) * speedMultiplier;
+  // Keep collision checks no farther apart than an ordinary walking frame.
+  const steps = Math.max(1, Math.ceil(distance / (WALK_SPEED * MAX_FRAME_DELTA)));
+  const step = distance / Math.max(1, length) / steps;
   let { x, z } = position;
-  const nextX = x + input.x * step;
-  if (!blocked(nextX, z, radius, obstacles, bounds)) x = nextX;
-  const nextZ = z + input.z * step;
-  if (!blocked(x, nextZ, radius, obstacles, bounds)) z = nextZ;
+  for (let i = 0; i < steps; i++) {
+    const nextX = x + input.x * step;
+    if (!blocked(nextX, z, radius, obstacles, bounds)) x = nextX;
+    const nextZ = z + input.z * step;
+    if (!blocked(x, nextZ, radius, obstacles, bounds)) z = nextZ;
+  }
   return { x, z };
 }

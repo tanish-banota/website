@@ -1,0 +1,63 @@
+{
+  "checks": [
+    "Loading lock; Shift alone idle; either/both Shift keys; exact 2× speed; normalized diagonal; release restores speed; faster animation returns to idle",
+    "Sprinting stops against the fountain and clock wall and blends to idle while blocked",
+    "Focused input keeps normal Shift typing and clears held movement/sprint",
+    "Blur, tab hiding, and portfolio navigation clear both movement and sprint; repeats do not revive them; saved position and warm return remain intact",
+    "Dialogs and lookout lock sprint/movement and discard held keys on exit",
+    "Mobile joystick retains walking speed and release behavior; no mobile sprint button"
+  ],
+  "speeds": [
+    {
+      "label": "normal walk",
+      "multiplier": 0.9999999999999976,
+      "timeScale": 2.4999999999999947
+    },
+    {
+      "label": "left Shift sprint",
+      "multiplier": 1.9999999999999918,
+      "timeScale": 5.00000000000001
+    },
+    {
+      "label": "right Shift remains held after left release",
+      "multiplier": 1.999999999999995,
+      "timeScale": 5.00000000000001
+    },
+    {
+      "label": "immediate return to walking after Shift release",
+      "multiplier": 0.9999999999999978,
+      "timeScale": 2.500000000000032
+    },
+    {
+      "label": "diagonal sprint",
+      "multiplier": 2.000000000000001,
+      "timeScale": 4.999999999999947
+    },
+    {
+      "label": "typing focus cleared held Shift",
+      "multiplier": 0.9999999999999986,
+      "timeScale": 2.4999999999999836
+    },
+    {
+      "label": "normal after blur",
+      "multiplier": 1.0000000000000016,
+      "timeScale": 2.4999999999999742
+    },
+    {
+      "label": "normal after hidden",
+      "multiplier": 1.0000000000000044,
+      "timeScale": 2.4999999999999947
+    },
+    {
+      "label": "normal after portfolio",
+      "multiplier": 1.0000000000000118,
+      "timeScale": 2.500000000000029
+    },
+    {
+      "label": "mobile joystick retains walking speed",
+      "multiplier": 0.9999999999999956,
+      "timeScale": 2.500000000000042
+    }
+  ],
+  "errors": []
+}

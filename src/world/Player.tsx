@@ -5,7 +5,7 @@ import { AnimationMixer, Box3, Group, SkinnedMesh, Vector3 } from 'three';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { moveOnGround, observatoryBounds, observatoryObstacles, townBounds, townObstacles } from './collision';
+import { moveOnGround, observatoryBounds, observatoryObstacles, PLAYER_RADIUS, SPRINT_MULTIPLIER, townBounds, townObstacles, WALK_SPEED } from './collision';
 import type { Point } from './collision';
 import type { SceneId } from './interactions';
 import { useInput } from './useInput';
@@ -184,7 +184,7 @@ export function Player({ position, spawn, scene, session, enabled, touchMovement
     if (inputX !== 0 || inputZ !== 0) {
       const obstacles = scene === 'town' ? townObstacles : observatoryObstacles;
       const bounds = scene === 'town' ? townBounds : observatoryBounds;
-      position.current = moveOnGround(before, { x: inputX, z: inputZ }, delta, obstacles, bounds);
+      position.current = moveOnGround(before, { x: inputX, z: inputZ }, delta, obstacles, bounds, PLAYER_RADIUS, held.sprint ? SPRINT_MULTIPLIER : 1);
     }
     const displacement = Math.hypot(position.current.x - before.x, position.current.z - before.z);
     const moving = displacement > 0.0001;
@@ -207,7 +207,7 @@ export function Player({ position, spawn, scene, session, enabled, touchMovement
         appliedBlend.current = walkWeight;
       }
       const walkTimeScale = moving
-        ? Math.min(3, Math.max(0.35, displacement / Math.max(delta, 0.001) / 3 * 2.5)) : 0.35;
+        ? Math.min(3 * SPRINT_MULTIPLIER, Math.max(0.35, displacement / Math.max(delta, 0.001) / WALK_SPEED * 2.5)) : 0.35;
       if (Math.abs(character.walk.timeScale - walkTimeScale) > 0.001) character.walk.timeScale = walkTimeScale;
       if (reducedMotion.current) {
         if (weightChanged) character.mixer.update(0);

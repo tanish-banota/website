@@ -196,7 +196,7 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
         <button type="button" className="world-guide-close" onClick={closeGuide} aria-label="Close town guide">×</button>
         <p className="eyebrow">{portfolio.worldIntro[scene].eyebrow}</p>
         <h1>{portfolio.worldIntro[scene].title}</h1>
-        <p className="keyboard-guide">{portfolio.worldIntro[scene].description}</p>
+        <p className="keyboard-guide">{portfolio.worldIntro[scene].description} Hold Shift to sprint.</p>
         <p className="touch-guide">Drag the joystick to walk. Tap Interact near {scene === 'town' ? 'a landmark' : 'the telescope or door'}.</p>
         {assetError && <p role="status">Scene detail failed to load. Landmarks and interactions remain available.</p>}
         <button type="button" className="primary-button" onClick={onExit}>View portfolio</button>

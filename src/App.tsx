@@ -117,6 +117,5 @@ export default function App() {
     {isWorld && (!entry.entered || worldFailed || revealing) && <OcarinaLoading key={attempt} ready={entry.ready} failed={worldFailed}
       muted={muted} onMute={() => setMuted((value) => !value)} onEnter={requestEntry} onRetry={retry} leaving={playable} />}
     {!isWorld && <Portfolio />}
-    {!isWorld && <footer className="site-footer"><span>{portfolio.name}</span><span>Built for a quiet twilight.</span></footer>}
   </div>;
 }

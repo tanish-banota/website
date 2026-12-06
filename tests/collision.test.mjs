@@ -5,6 +5,7 @@ import {
   MAX_FRAME_DELTA,
   moveOnGround,
   PLAYER_RADIUS,
+  SPRINT_MULTIPLIER,
   townBounds,
   townObstacles,
   townSpawn,
@@ -57,6 +58,48 @@ test('long frames are clamped and the town spawn starts clear', () => {
   const normal = moveOnGround(townSpawn, { x: 1, z: 0 }, MAX_FRAME_DELTA, townObstacles, townBounds);
   const stalled = moveOnGround(townSpawn, { x: 1, z: 0 }, 2, townObstacles, townBounds);
   assert.deepEqual(stalled, normal);
+});
+
+test('sprinting is exactly twice normalized walking speed, including diagonal and analog input', () => {
+  for (const delta of [1 / 120, 1 / 60, MAX_FRAME_DELTA, 2]) {
+    for (const input of [{ x: 1, z: 0 }, { x: 1, z: 1 }, { x: 0.3, z: 0.4 }]) {
+      const walk = moveOnGround({ x: 0, z: 0 }, input, delta, [], openBounds);
+      const sprint = moveOnGround({ x: 0, z: 0 }, input, delta, [], openBounds, PLAYER_RADIUS, SPRINT_MULTIPLIER);
+      assert.ok(Math.abs(sprint.x - walk.x * 2) < 1e-12);
+      assert.ok(Math.abs(sprint.z - walk.z * 2) < 1e-12);
+      const expected = WALK_SPEED * Math.min(delta, MAX_FRAME_DELTA) * 2 * Math.min(1, Math.hypot(input.x, input.z));
+      assert.ok(Math.abs(Math.hypot(sprint.x, sprint.z) - expected) < 1e-12);
+    }
+  }
+  assert.deepEqual(moveOnGround(townSpawn, { x: 0, z: 0 }, 1, [], openBounds, PLAYER_RADIUS, 2), townSpawn);
+});
+
+test('maximum-step sprinting cannot cross any authored solid, including the fountain and thin walls', () => {
+  const wideBounds = { minX: -100, maxX: 100, minZ: -100, maxZ: 100 };
+  const solids = [...townObstacles, { minX: 0, maxX: 0.001, minZ: -5, maxZ: 5 }];
+  for (const obstacle of solids) {
+    const minX = 'radius' in obstacle ? obstacle.x - obstacle.radius : obstacle.minX;
+    const z = 'radius' in obstacle ? obstacle.z : (obstacle.minZ + obstacle.maxZ) / 2;
+    let position = { x: minX - PLAYER_RADIUS - 1, z };
+    for (let frame = 0; frame < 120; frame++) {
+      position = moveOnGround(position, { x: 1, z: 0 }, 2, [obstacle], wideBounds, PLAYER_RADIUS, SPRINT_MULTIPLIER);
+      assert.equal(blocked(position.x, position.z, PLAYER_RADIUS, [obstacle], wideBounds), false);
+      assert.ok(position.x <= minX - PLAYER_RADIUS + 1e-10, JSON.stringify(obstacle));
+    }
+    assert.ok(position.x > minX - PLAYER_RADIUS - 0.2, 'approaches the solid before stopping');
+  }
+});
+
+test('sprinting preserves wall sliding and the ground boundary', () => {
+  const wall = [{ minX: 1, maxX: 2, minZ: 1, maxZ: 2 }];
+  const next = moveOnGround({ x: 0.69, z: 0.8 }, { x: 1, z: 1 }, MAX_FRAME_DELTA, wall, openBounds, PLAYER_RADIUS, 2);
+  assert.equal(next.x, 0.69);
+  assert.ok(next.z > 0.8);
+  let edge = { x: 0, z: 10 };
+  for (let frame = 0; frame < 100; frame++) {
+    edge = moveOnGround(edge, { x: 1, z: 1 }, MAX_FRAME_DELTA, [], townBounds, PLAYER_RADIUS, 2);
+    assert.equal(blocked(edge.x, edge.z, PLAYER_RADIUS, [], townBounds), false);
+  }
 });
 
 test('southern entrance and northern lookout gap stay walkable beside solid scenery', () => {

@@ -41,6 +41,7 @@ npm run preview
 | Action | Control |
 | --- | --- |
 | Move | WASD or arrow keys |
+| Sprint at twice walking speed | Hold either Shift key while moving |
 | Use a nearby landmark | E when its prompt appears |
 | Close a project panel | Escape or its close button |
 | Leave the moon lookout | Escape or **Return to town** |
