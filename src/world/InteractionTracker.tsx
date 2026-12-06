@@ -20,6 +20,7 @@ export function InteractionTracker({ position, scene, enabled, onNearestChange, 
   useEffect(() => {
     if (!enabled || current.current?.scene !== scene) {
       current.current = null;
+      activationHeld.current = false;
       onNearestChange(null);
     }
   }, [scene, enabled, onNearestChange]);
@@ -44,11 +45,16 @@ export function InteractionTracker({ position, scene, enabled, onNearestChange, 
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'e') activationHeld.current = false;
     };
+    const clearActivation = () => { activationHeld.current = false; };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', clearActivation);
+    document.addEventListener('visibilitychange', clearActivation);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', clearActivation);
+      document.removeEventListener('visibilitychange', clearActivation);
     };
   }, [enabled, onActivate]);
 

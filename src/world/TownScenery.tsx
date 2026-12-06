@@ -1,6 +1,7 @@
 import { BoxGeometry, CylinderGeometry, MeshStandardMaterial, SphereGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { paint } from './palette';
+import { plazaPlantingBands, townTrees } from './townDecorationLayout';
 
 type Position = [number, number, number];
 
@@ -79,7 +80,7 @@ function FlowerSprig({ position, cool = true, alternate = false }: { position: P
 
 export function ObservatoryGarden() {
   return <group>
-    <Tree position={[-11.35, 0, -6.9]} scale={0.82} variant={4} />
+    <Tree position={townTrees[4].position} scale={townTrees[4].scale} variant={townTrees[4].variant} />
     <Shrub position={[-11.85, 0, -5.35]} scale={0.9} dark />
     <Shrub position={[-10.55, 0, -8.45]} scale={0.9} dark />
     <Shrub position={[-7.8, 0, -9.25]} scale={0.72} dark />
@@ -92,11 +93,7 @@ export function ObservatoryGarden() {
 
 export function PlazaBorders() {
   // Broken planting bands follow the outside of the paving, away from the four paths.
-  const bands: Array<[number, number, number, number]> = [
-    [-4.48, 4.35, -0.33, 2.2], [4.47, 4.65, 0.4, 1.9],
-    [-4.45, -0.95, 0.35, 1.4], [4.43, -1.35, -0.32, 1.2],
-  ];
-  return <group>{bands.map(([x, z, angle, length], groupIndex) =>
+  return <group>{plazaPlantingBands.map(({ x, z, angle, length }, groupIndex) =>
     <group key={`${x}-${z}`} position={[x, 0, z]} rotation={[0, angle, 0]}>
       <mesh geometry={softEdge} material={material.earth} position={[0, 0.06, 0]} scale={[0.48, 0.1, length]} receiveShadow />
       {(['near', 'middle-near', 'middle-far', 'far'] as const).map((id, index) => <group key={id} position={[index % 2 ? -0.07 : 0.08, 0, (index - 1.5) * length / 4]}>

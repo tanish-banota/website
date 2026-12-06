@@ -37,18 +37,21 @@ export function useInput(enabled: boolean): MutableRefObject<HeldKeys> {
       if (key.startsWith('arrow')) event.preventDefault();
       held.current[direction] = pressed;
     };
-    const onKeyDown = (event: KeyboardEvent) => update(event, true);
+    const onKeyDown = (event: KeyboardEvent) => { if (!event.repeat) update(event, true); };
     const onKeyUp = (event: KeyboardEvent) => update(event, false);
     const onFocusIn = (event: FocusEvent) => { if (isUiTarget(event.target)) clear(); };
+    const onVisibilityChange = () => { if (document.hidden) clear(); };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', clear);
     document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', clear);
       document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       clear();
     };
   }, [enabled]);

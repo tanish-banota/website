@@ -5,9 +5,11 @@ import type { Group, Object3D } from 'three';
 
 export function ModelAsset({ file, lookoutOnly = false }: { file: 'town.glb' | 'observatory.glb'; lookoutOnly?: boolean }) {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/${file}`);
-  const model = useMemo(() => {
+  const { model, originalVisibility, lookoutVisible } = useMemo(() => {
     const copy = scene.clone(true);
+    const originalVisibility = new Map<Object3D, boolean>();
     copy.traverse((object) => {
+      originalVisibility.set(object, object.visible);
       if (object instanceof Mesh) {
         const shadow = object.userData.twilightShadow as { cast?: unknown; receive?: unknown } | undefined;
         // glTF omits Three.js shadow flags. Exported extras preserve the source
@@ -18,15 +20,22 @@ export function ModelAsset({ file, lookoutOnly = false }: { file: 'town.glb' | '
           : file === 'town.glb' ? object.name.startsWith('receives-only') : true;
       }
     });
-    if (lookoutOnly && file === 'town.glb') {
+    const lookoutVisible = new Set<Object3D>();
+    if (file === 'town.glb') {
       const lookout = copy.getObjectByName('NorthLookout');
-      const kept = new Set<Object3D>();
-      lookout?.traverse((object) => kept.add(object));
-      for (let ancestor = lookout?.parent; ancestor; ancestor = ancestor.parent) kept.add(ancestor);
-      copy.traverse((object) => { if (!kept.has(object)) object.visible = false; });
+      lookout?.traverse((object) => lookoutVisible.add(object));
+      for (let ancestor = lookout?.parent; ancestor; ancestor = ancestor.parent) lookoutVisible.add(ancestor);
     }
-    return copy;
-  }, [scene, file, lookoutOnly]);
+    return { model: copy, originalVisibility, lookoutVisible };
+  }, [scene, file]);
+  useLayoutEffect(() => {
+    if (file !== 'town.glb') return;
+    model.traverse((object) => {
+      // Restore the GLB's original state on return. A node hidden in the source
+      // must stay hidden even if it belongs to the lookout branch.
+      object.visible = originalVisibility.get(object) === true && (!lookoutOnly || lookoutVisible.has(object));
+    });
+  }, [model, file, lookoutOnly, originalVisibility, lookoutVisible]);
   useLayoutEffect(() => {
     if (!import.meta.env.DEV) return;
     (window as Window & { __twilightRuntimeAsset?: Group }).__twilightRuntimeAsset = model;

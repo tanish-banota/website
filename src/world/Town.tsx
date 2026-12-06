@@ -2,19 +2,20 @@ import { paint } from './palette';
 import { BatchedStaticKit } from './BatchedStaticKit';
 import { ClockTower } from './ClockTower';
 import { ObservatoryExterior } from './ObservatoryExterior';
-import { Fountain } from './Fountain';
+import { Fountain, PlazaPlanters } from './Fountain';
 import { TownHall } from './TownBuilding';
 import { Bench, GardenPatch, ObservatoryGarden, PlazaBorders, Shrub, SouthernPlanting, Tree } from './TownScenery';
 import { northLookout } from './collision';
 import { TownBoundary } from './TownBoundary';
 import { TownGround } from './TownGround';
+import { lanterns, noticeBench, noticeBoard, postBox, townTrees } from './townDecorationLayout';
 
 type Position = [number, number, number];
 
 function NoticeBoard() {
   return (
-    <group position={[-6.5, 0, 2.15]}>
-      {[-0.95, 0.95].map((x) => (
+    <group position={noticeBoard.position}>
+      {noticeBoard.posts.map((x) => (
         <mesh key={x} position={[x, 0.9, 0]} castShadow>
           <boxGeometry args={[0.18, 1.8, 0.18]} />
           <meshStandardMaterial color={paint.blue} />
@@ -47,7 +48,7 @@ function NoticeBoard() {
 
 function PostBox() {
   return (
-    <group position={[7.4, 0, 4.65]}>
+    <group position={postBox.position}>
       <mesh position={[0, 0.72, 0]} castShadow>
         <boxGeometry args={[0.8, 1.45, 0.64]} />
         <meshStandardMaterial color={paint.blue} />
@@ -127,37 +128,33 @@ export function Town() {
       </group>
       <group name="ClockTower"><ClockTower /></group>
       <Fountain />
+      <PlazaPlanters />
       <group name="NoticeBoard"><NoticeBoard /></group>
       <group name="TownHall"><TownHall /></group>
       <group name="PostBox"><PostBox /></group>
       <group name="ObservatoryExterior"><ObservatoryExterior /></group>
       <group name="TownScenery">
         <ObservatoryGarden />
+        {townTrees.slice(0, 4).map(({ position, scale, variant }) =>
+          <Tree key={`${position[0]},${position[2]}`} position={position} scale={scale} variant={variant} />)}
         <group>
-          <Tree position={[-11.25, 0, 2.6]} scale={0.9} variant={1} />
-          <Bench position={[-9, 0, 3.05]} />
+          <Bench position={noticeBench.position} />
           <GardenPatch position={[-10.1, 0, 5.2]} cool />
           <Shrub position={[-11.75, 0, 4.4]} />
         </group>
         <PlazaBorders />
         <group>
-          <Tree position={[10.7, 0, 1.7]} scale={0.85} variant={2} />
           <GardenPatch position={[9.35, 0, -2.4]} size={0.85} />
           <Shrub position={[11.65, 0, 2.8]} scale={0.8} />
         </group>
-        <Tree position={[4.8, 0, -7.5]} scale={0.9} variant={3} />
         <Shrub position={[5.8, 0, -8.2]} scale={0.85} />
         <group>
-          <Tree position={[10.6, 0, 7.4]} scale={1.1} variant={5} />
           <GardenPatch position={[8.9, 0, 7.85]} size={0.9} />
           <Shrub position={[11.8, 0, 6.15]} scale={0.9} />
         </group>
         <SouthernPlanting />
       </group>
-      <Lantern position={[-4.55, 0, 0.25]} />
-      <Lantern position={[-8.8, 0, 1.5]} />
-      <Lantern position={[-5.95, 0, -3.9]} />
-      <Lantern position={[4.6, 0, 2.1]} />
+      {lanterns.map(({ position }) => <Lantern key={`${position[0]},${position[2]}`} position={position} />)}
     </BatchedStaticKit>
   );
 }

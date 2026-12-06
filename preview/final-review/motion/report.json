@@ -1,0 +1,69 @@
+{
+  "renderer": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140V GPU (8GB) (0x000064A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "samples": [
+    {
+      "label": "idle",
+      "seconds": 2.2206175999999997,
+      "frames": 134,
+      "fps": 60.343572887110334,
+      "taskMsPerSecond": 394.68209204502386,
+      "scriptMsPerSecond": 355.44435926293676
+    },
+    {
+      "label": "walking",
+      "seconds": 2.220364600000001,
+      "frames": 134,
+      "fps": 60.35044875062409,
+      "taskMsPerSecond": 422.2202966125473,
+      "scriptMsPerSecond": 376.9308878370694
+    },
+    {
+      "label": "dialog open",
+      "seconds": 2.2138248999999997,
+      "frames": 0,
+      "fps": 0,
+      "taskMsPerSecond": 0.8121690202331967,
+      "scriptMsPerSecond": 0
+    },
+    {
+      "label": "resumed",
+      "seconds": 2.222957400000001,
+      "frames": 134,
+      "fps": 60.280057548561174,
+      "taskMsPerSecond": 433.4338570770632,
+      "scriptMsPerSecond": 380.9960550750992
+    },
+    {
+      "label": "after hidden tab",
+      "seconds": 1.211483,
+      "frames": 72,
+      "fps": 59.43129206105244,
+      "taskMsPerSecond": 495.6478960084454,
+      "scriptMsPerSecond": 435.2830374012679
+    },
+    {
+      "label": "portfolio return",
+      "seconds": 1.2744166000000006,
+      "frames": 76,
+      "fps": 59.63513030197501,
+      "taskMsPerSecond": 401.3271641314158,
+      "scriptMsPerSecond": 344.7789364953341
+    }
+  ],
+  "checks": {
+    "dialogFrozen": true,
+    "dialogResume": true,
+    "simulatedHiddenTabFrozen": true,
+    "inputCleared": true,
+    "portfolioTeardown": true,
+    "mobileTouchResume": true
+  }
+}

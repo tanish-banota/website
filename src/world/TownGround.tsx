@@ -1,10 +1,7 @@
 import { useMemo } from 'react';
 import { CircleGeometry, Color, Float32BufferAttribute, MeshStandardMaterial } from 'three';
-import { northLookout } from './collision';
 import { paint } from './palette';
-
-type Point = [number, number];
-type Route = { points: Point[]; width: number };
+import { pavedJunctions, pavedRoutes, plazaCenter, plazaPavedRadius } from './townPaths';
 
 // All courses sit over a single, flat ground plane. The narrow dark bed shows
 // through the fitted gaps as mortar; none of this geometry affects collision.
@@ -13,17 +10,8 @@ const stones = ['#E9E3DB', '#E4DED6', '#DDD8D0'].map((color) => new MeshStandard
 const edging = new MeshStandardMaterial({ color: paint.stoneShade, roughness: 1 });
 const grassMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 1 });
 
-const routes: Route[] = [
-  { points: [[-3.2, 0], [-5.15, -2.65], [-7.1, -3.25], [-8.3, -3.4]], width: 1.25 },
-  { points: [[-5.15, -2.65], [-4.25, -6.25], [northLookout.x, northLookout.z + 1.75]], width: 1.2 },
-  { points: [[-4, 2], [-6.2, 2]], width: 1.2 },
-  { points: [[3.6, 1.2], [5.2, -0.2]], width: 1.45 },
-  { points: [[3.6, 2.3], [7.1, 4.1]], width: 1.18 },
-  { points: [[0, 5.0], [0, 10.4]], width: 2.1 },
-];
-
 function RouteStones() {
-  const strips = routes.flatMap((route, routeIndex) => route.points.slice(1).map((to, segmentIndex) => {
+  const strips = pavedRoutes.flatMap((route, routeIndex) => route.points.slice(1).map((to, segmentIndex) => {
     const from = route.points[segmentIndex];
     const dx = to[0] - from[0];
     const dz = to[1] - from[1];
@@ -31,11 +19,6 @@ function RouteStones() {
     return { key: `${routeIndex}-${segmentIndex}`, from, to, length, angle: Math.atan2(dx, dz), width: route.width,
       pieces: Math.max(1, Math.round(length / 0.72)), routeIndex, segmentIndex };
   }));
-  const junctions = [
-    { point: [-5.15, -2.65] as Point, radius: 0.92 },
-    { point: [-7.1, -3.25] as Point, radius: 0.69 },
-    { point: [-4.25, -6.25] as Point, radius: 0.68 },
-  ];
   return <group name="TownPaths">
     {strips.map((strip) => <group key={strip.key} position={[(strip.from[0] + strip.to[0]) / 2, 0, (strip.from[1] + strip.to[1]) / 2]} rotation={[0, strip.angle, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.048, 0]} receiveShadow>
@@ -58,7 +41,7 @@ function RouteStones() {
         </mesh>;
       })}
     </group>)}
-    {junctions.map(({ point, radius }, index) => <group key={point.join(',')} position={[point[0], 0, point[1]]}>
+    {pavedJunctions.map(({ point, radius }, index) => <group key={point.join(',')} position={[point[0], 0, point[1]]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]} receiveShadow>
         <circleGeometry args={[radius, 18]} /><primitive object={mortar} attach="material" />
       </mesh>
@@ -76,9 +59,9 @@ export function PlazaPaving() {
     { inner: 2.89, outer: 3.47, count: 26, offset: 0 },
     { inner: 3.52, outer: 4.12, count: 30, offset: 0.5 },
   ];
-  return <group name="PlazaPaving" position={[0, 0, 1.35]}>
+  return <group name="PlazaPaving" position={[plazaCenter.x, 0, plazaCenter.z]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]} receiveShadow>
-      <circleGeometry args={[4.3, 80]} /><primitive object={mortar} attach="material" />
+      <circleGeometry args={[plazaPavedRadius, 80]} /><primitive object={mortar} attach="material" />
     </mesh>
     {rows.flatMap((row, rowIndex) => Array.from({ length: row.count }, (_, section) => {
       const arc = Math.PI * 2 / row.count;

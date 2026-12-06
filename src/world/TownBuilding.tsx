@@ -1,6 +1,7 @@
 import { BoxGeometry, MeshStandardMaterial, SphereGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { paint } from './palette';
+import { townHallEntrancePlanters } from './townDecorationLayout';
 
 const finish = (color: string, roughness = 0.87) => new MeshStandardMaterial({ color, roughness, metalness: 0 });
 const material = {
@@ -71,10 +72,10 @@ export function TownHall() {
     {/* A shallow entrance shelter keeps the sign above and the approach below visible. */}
     <mesh geometry={canopy} material={material.roofDark} position={[0, 1.94, 2.02]} castShadow />
     <mesh geometry={canopy} material={material.roof} position={[0, 2.04, 2.02]} scale={[0.96, 0.38, 0.96]} castShadow />
-    {[-1, 1].map((side) => <group key={side} position={[side * 1.14, 0, 2.16]}>
+    {townHallEntrancePlanters.map(({ offset }) => <group key={offset} position={[offset, 0, 2.16]}>
       <mesh geometry={planter} material={material.foundation} position={[0, 0.2, 0]} castShadow />
       <mesh geometry={bush} material={material.foliage} position={[0, 0.53, 0]} scale={[0.29, 0.29, 0.25]} castShadow />
-      <mesh geometry={bush} material={material.foliageLight} position={[side * 0.13, 0.61, -0.06]} scale={[0.18, 0.19, 0.18]} castShadow />
+      <mesh geometry={bush} material={material.foliageLight} position={[Math.sign(offset) * 0.13, 0.61, -0.06]} scale={[0.18, 0.19, 0.18]} castShadow />
     </group>)}
     <Window x={-1.42} /><Window x={1.42} />
     <mesh geometry={signBoard} material={material.trim} position={[0, 2.69, 1.69]} castShadow />

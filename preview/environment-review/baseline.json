@@ -1,0 +1,845 @@
+{
+  "generatedAt": "2026-12-02T18:22:25.367Z",
+  "source": "production vite preview",
+  "renderer": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140V GPU (8GB) (0x000064A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "software": false
+  },
+  "gpuInfo": null,
+  "models": {
+    "town.glb": 4998752,
+    "observatory.glb": 630540,
+    "toon_link_animated.glb": 2415508,
+    "majoras-moon.glb": 191756
+  },
+  "chunks": {
+    "Gltf-D2viEsJI.js": 71265,
+    "index-CJcD_OZ9.js": 231775,
+    "ModelAsset-B5Zdhili.js": 1027,
+    "Observatory-BZmpM29R.js": 9880,
+    "SketchfabMoon-DGWGvxxe.js": 1179,
+    "Town-DMUysDrm.js": 41558,
+    "WorldExperience-2BnLUDPG.js": 1006545
+  },
+  "requests": [
+    {
+      "stage": "cold town",
+      "path": "/",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/assets/index-CJcD_OZ9.js",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/assets/index-PavsbEFm.css",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/assets/WorldExperience-2BnLUDPG.js",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/assets/ModelAsset-B5Zdhili.js",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/assets/Gltf-D2viEsJI.js",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/models/toon_link_animated.glb",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "/models/town.glb",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/c7723ee7-3baa-45fc-aba8-b3f11fe56dd7",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/5429d1a2-6115-4ac9-a22d-dca689e3b81b",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/aa069e7e-be6c-41a6-9d97-9eec68d0d5c2",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/9bb7ee93-2afd-43a9-bd39-bd577f163dc2",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/4c4b72c7-4383-4c91-849c-fe3d8dd7d334",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/c9ec906c-808f-472c-8b1f-467c04c8aedb",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/354992e5-e788-471a-828c-f9e236dd702c",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/54d2af55-cdba-424d-85fe-bb42f913e9cd",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/722eb834-1004-4356-b7bc-9412b765ffd8",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/a8f6449f-5c26-4dbc-8edf-7c6398a6c7e9",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/1bba5b86-346f-4b47-a17d-e69051ac6008",
+      "method": "GET"
+    },
+    {
+      "stage": "cold town",
+      "path": "http://127.0.0.1:57180/1a8365ab-a9dc-4a48-b4f4-a23d87434df8",
+      "method": "GET"
+    },
+    {
+      "stage": "observatory enter 1",
+      "path": "/models/observatory.glb",
+      "method": "GET"
+    },
+    {
+      "stage": "observatory enter 1",
+      "path": "http://127.0.0.1:57180/cb5d3152-6814-474d-80cc-5fd68b8c51e5",
+      "method": "GET"
+    },
+    {
+      "stage": "observatory enter 1",
+      "path": "http://127.0.0.1:57180/257d509e-08a9-40af-b676-38d800f3d4da",
+      "method": "GET"
+    },
+    {
+      "stage": "observatory enter 1",
+      "path": "http://127.0.0.1:57180/0af9fc94-cc87-4c45-ab81-4e45722f72f2",
+      "method": "GET"
+    },
+    {
+      "stage": "observatory enter 1",
+      "path": "http://127.0.0.1:57180/2fa7f122-8246-4cb4-bd76-77ae0dc0a2d2",
+      "method": "GET"
+    },
+    {
+      "stage": "lookout enter 1",
+      "path": "/assets/SketchfabMoon-DGWGvxxe.js",
+      "method": "GET"
+    },
+    {
+      "stage": "lookout enter 1",
+      "path": "/models/majoras-moon.glb",
+      "method": "GET"
+    },
+    {
+      "stage": "lookout enter 1",
+      "path": "http://127.0.0.1:57180/c1184cca-2380-4f11-99ee-fbcad9dac9ff",
+      "method": "GET"
+    },
+    {
+      "stage": "portfolio 1",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "world return 1",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "portfolio 2",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "world return 2",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "portfolio 3",
+      "path": "/favicon.svg",
+      "method": "GET"
+    },
+    {
+      "stage": "world return 3",
+      "path": "/favicon.svg",
+      "method": "GET"
+    }
+  ],
+  "samples": [
+    {
+      "label": "town idle 1",
+      "seconds": 4.0108999999999995,
+      "frames": 240,
+      "fps": 59.83694432670973,
+      "meanFrameMs": 16.665,
+      "p95FrameMs": 16.900000000000546,
+      "p99FrameMs": 17.200000000000728,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    },
+    {
+      "label": "town idle 2",
+      "seconds": 4.008299999999999,
+      "frames": 240,
+      "fps": 59.8757578025597,
+      "meanFrameMs": 16.667083333333327,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.5,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    },
+    {
+      "label": "town idle 3",
+      "seconds": 4.003199999952318,
+      "frames": 240,
+      "fps": 59.95203837001865,
+      "meanFrameMs": 16.66583333333334,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.100000000000364,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    },
+    {
+      "label": "town walking",
+      "seconds": 2.203100000143051,
+      "frames": 132,
+      "fps": 59.9155735061636,
+      "meanFrameMs": 16.665909090909103,
+      "p95FrameMs": 16.900000000001455,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 268.9172932330827,
+      "meanTriangles": 190099.26315789475,
+      "geometries": 168,
+      "textures": 33
+    },
+    {
+      "label": "town stopped",
+      "seconds": 3.0004000001430504,
+      "frames": 179,
+      "fps": 59.65871216886608,
+      "meanFrameMs": 16.758100558659223,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.799999999999272,
+      "meanDrawCalls": 272,
+      "meanTriangles": 191042,
+      "geometries": 168,
+      "textures": 33
+    },
+    {
+      "label": "observatory 1",
+      "seconds": 2.500700000047684,
+      "frames": 150,
+      "fps": 59.98320470153948,
+      "meanFrameMs": 16.671999999999993,
+      "p95FrameMs": 17.099999999998545,
+      "p99FrameMs": 17.900000000001455,
+      "meanDrawCalls": 100,
+      "meanTriangles": 28646,
+      "geometries": 212,
+      "textures": 37
+    },
+    {
+      "label": "town after observatory 1",
+      "seconds": 2.5015999999523193,
+      "frames": 150,
+      "fps": 59.961624561424294,
+      "meanFrameMs": 16.666666666666668,
+      "p95FrameMs": 16.80000000000291,
+      "p99FrameMs": 16.900000000001455,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 224,
+      "textures": 37
+    },
+    {
+      "label": "observatory 2",
+      "seconds": 2.5071000000953645,
+      "frames": 150,
+      "fps": 59.830082563238136,
+      "meanFrameMs": 16.665333333333304,
+      "p95FrameMs": 16.900000000001455,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 100,
+      "meanTriangles": 28646,
+      "geometries": 212,
+      "textures": 37
+    },
+    {
+      "label": "town after observatory 2",
+      "seconds": 2.5079000000000016,
+      "frames": 150,
+      "fps": 59.810997248694086,
+      "meanFrameMs": 16.667333333333325,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.099999999998545,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 224,
+      "textures": 37
+    },
+    {
+      "label": "observatory 3",
+      "seconds": 2.512300000095369,
+      "frames": 150,
+      "fps": 59.706245270989086,
+      "meanFrameMs": 16.66600000000001,
+      "p95FrameMs": 16.900000000001455,
+      "p99FrameMs": 17.099999999998545,
+      "meanDrawCalls": 100,
+      "meanTriangles": 28646,
+      "geometries": 212,
+      "textures": 37
+    },
+    {
+      "label": "town after observatory 3",
+      "seconds": 2.504400000047681,
+      "frames": 150,
+      "fps": 59.89458552832781,
+      "meanFrameMs": 16.667333333333325,
+      "p95FrameMs": 16.900000000001455,
+      "p99FrameMs": 17.19999999999709,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 224,
+      "textures": 37
+    },
+    {
+      "label": "observatory 4",
+      "seconds": 2.512800000000003,
+      "frames": 150,
+      "fps": 59.6943648519579,
+      "meanFrameMs": 16.665333333333354,
+      "p95FrameMs": 16.90000000000873,
+      "p99FrameMs": 17.20000000001164,
+      "meanDrawCalls": 100,
+      "meanTriangles": 28646,
+      "geometries": 212,
+      "textures": 37
+    },
+    {
+      "label": "town after observatory 4",
+      "seconds": 2.5104000000476807,
+      "frames": 150,
+      "fps": 59.75143403328195,
+      "meanFrameMs": 16.664666666666648,
+      "p95FrameMs": 16.90000000000873,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 224,
+      "textures": 37
+    },
+    {
+      "label": "lookout 1",
+      "seconds": 2.505900000047681,
+      "frames": 150,
+      "fps": 59.858733388062525,
+      "meanFrameMs": 16.665333333333354,
+      "p95FrameMs": 16.80000000000291,
+      "p99FrameMs": 16.90000000000873,
+      "meanDrawCalls": 34,
+      "meanTriangles": 19232,
+      "geometries": 214,
+      "textures": 38
+    },
+    {
+      "label": "town after lookout 1",
+      "seconds": 2.508900000143054,
+      "frames": 150,
+      "fps": 59.787157715113075,
+      "meanFrameMs": 16.666666666666668,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17.10000000000582,
+      "meanDrawCalls": 255.9337748344371,
+      "meanTriangles": 189597.52317880795,
+      "geometries": 225,
+      "textures": 38
+    },
+    {
+      "label": "lookout 2",
+      "seconds": 2.5115000000953733,
+      "frames": 150,
+      "fps": 59.725263784313675,
+      "meanFrameMs": 16.666000000000057,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 34,
+      "meanTriangles": 19232,
+      "geometries": 214,
+      "textures": 38
+    },
+    {
+      "label": "town after lookout 2",
+      "seconds": 2.5061999999523104,
+      "frames": 150,
+      "fps": 59.851568112223404,
+      "meanFrameMs": 16.665333333333255,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.09999999999127,
+      "meanDrawCalls": 255.9271523178808,
+      "meanTriangles": 189596.67549668875,
+      "geometries": 225,
+      "textures": 38
+    },
+    {
+      "label": "lookout 3",
+      "seconds": 2.5039999999523133,
+      "frames": 150,
+      "fps": 59.90415335577342,
+      "meanFrameMs": 16.666666666666668,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 34,
+      "meanTriangles": 19232,
+      "geometries": 214,
+      "textures": 38
+    },
+    {
+      "label": "town after lookout 3",
+      "seconds": 2.5077999999523164,
+      "frames": 150,
+      "fps": 59.81338224852545,
+      "meanFrameMs": 16.66599999999996,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 255.9271523178808,
+      "meanTriangles": 189596.67549668875,
+      "geometries": 225,
+      "textures": 38
+    },
+    {
+      "label": "lookout 4",
+      "seconds": 2.5012000000953702,
+      "frames": 150,
+      "fps": 59.97121381508097,
+      "meanFrameMs": 16.665333333333354,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 34,
+      "meanTriangles": 19232,
+      "geometries": 214,
+      "textures": 38
+    },
+    {
+      "label": "town after lookout 4",
+      "seconds": 2.5056000000476777,
+      "frames": 150,
+      "fps": 59.86590038200261,
+      "meanFrameMs": 16.667333333333275,
+      "p95FrameMs": 17,
+      "p99FrameMs": 17.40000000000873,
+      "meanDrawCalls": 255.9271523178808,
+      "meanTriangles": 189596.67549668875,
+      "geometries": 225,
+      "textures": 38
+    },
+    {
+      "label": "world return 1",
+      "seconds": 2.505699999999997,
+      "frames": 150,
+      "fps": 59.863511194476665,
+      "meanFrameMs": 16.66399999999994,
+      "p95FrameMs": 16.90000000000873,
+      "p99FrameMs": 17.09999999999127,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    },
+    {
+      "label": "world return 2",
+      "seconds": 2.5101000001430513,
+      "frames": 150,
+      "fps": 59.75857535215786,
+      "meanFrameMs": 16.666666666666668,
+      "p95FrameMs": 16.80000000000291,
+      "p99FrameMs": 17,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    },
+    {
+      "label": "world return 3",
+      "seconds": 2.516299999952316,
+      "frames": 151,
+      "fps": 60.00874299680541,
+      "meanFrameMs": 16.666887417218526,
+      "p95FrameMs": 16.89999999999418,
+      "p99FrameMs": 17.10000000000582,
+      "meanDrawCalls": 260,
+      "meanTriangles": 188654,
+      "geometries": 163,
+      "textures": 33
+    }
+  ],
+  "resources": [
+    {
+      "label": "town cold loaded",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 163,
+      "textures": 33,
+      "moon": false,
+      "water": true,
+      "camera": [
+        0,
+        18,
+        24.072310676419825
+      ],
+      "heapBytes": 29845324
+    },
+    {
+      "label": "observatory 1",
+      "scene": "observatory",
+      "calls": 100,
+      "triangles": 28646,
+      "geometries": 212,
+      "textures": 37,
+      "moon": false,
+      "water": false,
+      "camera": [
+        0,
+        5.1,
+        8.4
+      ],
+      "heapBytes": 31908728
+    },
+    {
+      "label": "town after observatory 1",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 224,
+      "textures": 37,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -1.8762432491215776e-7,
+        18,
+        24.072310280707153
+      ],
+      "heapBytes": 36664483
+    },
+    {
+      "label": "observatory 2",
+      "scene": "observatory",
+      "calls": 100,
+      "triangles": 28646,
+      "geometries": 212,
+      "textures": 37,
+      "moon": false,
+      "water": false,
+      "camera": [
+        0,
+        5.1,
+        8.4
+      ],
+      "heapBytes": 46506336
+    },
+    {
+      "label": "town after observatory 2",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 224,
+      "textures": 37,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -7.257761914907869e-7,
+        18,
+        24.07230914570766
+      ],
+      "heapBytes": 38212819
+    },
+    {
+      "label": "observatory 3",
+      "scene": "observatory",
+      "calls": 100,
+      "triangles": 28646,
+      "geometries": 212,
+      "textures": 37,
+      "moon": false,
+      "water": false,
+      "camera": [
+        0,
+        5.1,
+        8.4
+      ],
+      "heapBytes": 35348964
+    },
+    {
+      "label": "town after observatory 3",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 224,
+      "textures": 37,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -6.867990132308677e-7,
+        18,
+        24.072309227913223
+      ],
+      "heapBytes": 43636480
+    },
+    {
+      "label": "observatory 4",
+      "scene": "observatory",
+      "calls": 100,
+      "triangles": 28646,
+      "geometries": 212,
+      "textures": 37,
+      "moon": false,
+      "water": false,
+      "camera": [
+        0,
+        5.1,
+        8.4
+      ],
+      "heapBytes": 40786276
+    },
+    {
+      "label": "town after observatory 4",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 224,
+      "textures": 37,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -6.867990132308679e-7,
+        18,
+        24.07230922791322
+      ],
+      "heapBytes": 38901899
+    },
+    {
+      "label": "lookout 1",
+      "scene": "town",
+      "calls": 34,
+      "triangles": 19232,
+      "geometries": 214,
+      "textures": 38,
+      "moon": true,
+      "water": false,
+      "camera": [
+        -3.6941234569877914,
+        5.236589843240522,
+        -8.092001413623343
+      ],
+      "heapBytes": 39489732
+    },
+    {
+      "label": "town after lookout 1",
+      "scene": "town",
+      "calls": 255,
+      "triangles": 189478,
+      "geometries": 224,
+      "textures": 38,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -3.15390605309313,
+        17.792994441592057,
+        11.028851043478205
+      ],
+      "heapBytes": 45529447
+    },
+    {
+      "label": "lookout 2",
+      "scene": "town",
+      "calls": 34,
+      "triangles": 19232,
+      "geometries": 214,
+      "textures": 38,
+      "moon": true,
+      "water": false,
+      "camera": [
+        -3.4379152004823395,
+        11.191700745545633,
+        0.976422270086439
+      ],
+      "heapBytes": 48362591
+    },
+    {
+      "label": "town after lookout 2",
+      "scene": "town",
+      "calls": 255,
+      "triangles": 189478,
+      "geometries": 224,
+      "textures": 38,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -3.1537320940894835,
+        17.797037813055248,
+        11.03500827651137
+      ],
+      "heapBytes": 41071198
+    },
+    {
+      "label": "lookout 3",
+      "scene": "town",
+      "calls": 34,
+      "triangles": 19232,
+      "geometries": 214,
+      "textures": 38,
+      "moon": true,
+      "water": false,
+      "camera": [
+        -3.450572544429882,
+        10.89750302135951,
+        0.5284189234932145
+      ],
+      "heapBytes": 43922275
+    },
+    {
+      "label": "town after lookout 3",
+      "scene": "town",
+      "calls": 255,
+      "triangles": 189478,
+      "geometries": 224,
+      "textures": 38,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -3.1538185843694286,
+        17.79502749844031,
+        11.031946975892236
+      ],
+      "heapBytes": 36278755
+    },
+    {
+      "label": "lookout 4",
+      "scene": "town",
+      "calls": 34,
+      "triangles": 19232,
+      "geometries": 214,
+      "textures": 38,
+      "moon": true,
+      "water": false,
+      "camera": [
+        -3.444283831262104,
+        11.043673111205154,
+        0.7510062654036257
+      ],
+      "heapBytes": 38946595
+    },
+    {
+      "label": "town after lookout 4",
+      "scene": "town",
+      "calls": 255,
+      "triangles": 189478,
+      "geometries": 224,
+      "textures": 38,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -3.153781144697789,
+        17.795897717835174,
+        11.033272143183208
+      ],
+      "heapBytes": 44441699
+    },
+    {
+      "label": "world return 1",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 163,
+      "textures": 33,
+      "moon": false,
+      "water": true,
+      "camera": [
+        0,
+        18,
+        24.072310676419825
+      ],
+      "heapBytes": 42193923
+    },
+    {
+      "label": "world return 2",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 163,
+      "textures": 33,
+      "moon": false,
+      "water": true,
+      "camera": [
+        0,
+        18,
+        24.072310676419825
+      ],
+      "heapBytes": 42900612
+    },
+    {
+      "label": "world return 3",
+      "scene": "town",
+      "calls": 260,
+      "triangles": 188654,
+      "geometries": 163,
+      "textures": 33,
+      "moon": false,
+      "water": true,
+      "camera": [
+        0,
+        18,
+        24.072310676419825
+      ],
+      "heapBytes": 49820457
+    }
+  ],
+  "note": "Samples begin after loading status clears. Resource counts are renderer estimates, not proof of a leak."
+}

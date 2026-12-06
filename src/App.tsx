@@ -1,7 +1,10 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { portfolio } from './data/portfolio';
 import { Portfolio } from './ui/Portfolio';
 import { WorldErrorBoundary } from './WorldErrorBoundary';
+import { OcarinaLoading } from './ui/OcarinaLoading';
+import { initialEntry, townEntry } from './townEntry';
+import type { WorldSession } from './world/worldSession';
 
 const WorldExperience = lazy(() => import('./world/WorldExperience'));
 type View = 'portfolio' | 'world';
@@ -15,20 +18,6 @@ function webglAvailable() {
   }
 }
 
-function WorldMessage({ failed, onExit, onRetry }: { failed: boolean; onExit: () => void; onRetry?: () => void }) {
-  return <main id="main-content" className="world-message" tabIndex={-1}>
-    <div className="world-message-card" role={failed ? 'alert' : 'status'}>
-      <p className="eyebrow">Explore town</p>
-      <h1>{failed ? 'The town could not open.' : 'Opening the town…'}</h1>
-      <p>{failed ? 'The regular portfolio is ready to use. You can try the town again or continue below.' : 'Preparing the 3D scene. The portfolio is still available.'}</p>
-      <div className="world-message-actions">
-        {failed && onRetry && <button type="button" className="primary-button" onClick={onRetry}>Try again</button>}
-        <button type="button" className="primary-button" onClick={onExit}>View portfolio</button>
-      </div>
-    </div>
-  </main>;
-}
-
 function ViewSwitch({ isWorld, onPortfolio, onExplore }: { isWorld: boolean; onPortfolio: () => void; onExplore: () => void }) {
   return <div className="view-switch">
     <button type="button" aria-pressed={!isWorld} onClick={onPortfolio}>View portfolio</button>
@@ -40,8 +29,29 @@ export default function App() {
   const [view, setView] = useState<View>(() => new URLSearchParams(window.location.search).get('view') === 'portfolio' ? 'portfolio' : 'world');
   const [worldFailed, setWorldFailed] = useState(() => !webglAvailable());
   const [attempt, setAttempt] = useState(0);
+  const [started, setStarted] = useState(view === 'world');
+  const [entry, dispatch] = useReducer(townEntry, initialEntry);
+  const [muted, setMuted] = useState(false);
+  const [revealing, setRevealing] = useState(false);
+  const hasEntered = useRef(false);
+  // App owns the page-session snapshot even if recovery remounts the canvas.
+  const session = useRef<WorldSession | null>(null);
   const focusPortfolio = useRef(false);
   const isWorld = view === 'world';
+  const playable = isWorld && entry.entered && !worldFailed;
+  const markReady = useCallback(() => dispatch('ready'), []);
+  const markPreparing = useCallback(() => dispatch('loading'), []);
+  const markFailed = useCallback(() => setWorldFailed(true), []);
+  const requestEntry = useCallback(() => dispatch('request'), []);
+
+  useLayoutEffect(() => {
+    if (!playable) { setRevealing(false); return; }
+    if (hasEntered.current) return;
+    hasEntered.current = true;
+    setRevealing(true);
+    const timer = window.setTimeout(() => setRevealing(false), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
+    return () => window.clearTimeout(timer);
+  }, [playable]);
 
   const showPortfolio = () => {
     focusPortfolio.current = true;
@@ -49,15 +59,24 @@ export default function App() {
     url.searchParams.set('view', 'portfolio');
     window.history.replaceState(null, '', url);
     setView('portfolio');
-    setWorldFailed(false);
+    dispatch('leave');
   };
   const explore = () => {
     const url = new URL(window.location.href);
     url.searchParams.delete('view');
     window.history.replaceState(null, '', url);
+    setStarted(true);
+    if (view === 'portfolio') hasEntered.current = entry.ready;
+    if (entry.ready) {
+      dispatch('request');
+    }
+    setView('world');
+  };
+  const retry = () => {
+    hasEntered.current = false;
+    dispatch('retry');
     setAttempt((current) => current + 1);
     setWorldFailed(!webglAvailable());
-    setView('world');
   };
 
   useLayoutEffect(() => {
@@ -67,8 +86,6 @@ export default function App() {
     const target = decodeURIComponent(window.location.hash.slice(1));
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [view]);
-
-  const failure = <WorldMessage failed onExit={showPortfolio} onRetry={explore} />;
 
   return <div className={`site-shell ${isWorld ? 'world-mode' : ''}`}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -90,13 +107,16 @@ export default function App() {
     </header> : <div className="world-view-switch">
       <ViewSwitch isWorld={isWorld} onPortfolio={showPortfolio} onExplore={explore} />
     </div>}
-    {isWorld ? worldFailed ? failure : (
-      <WorldErrorBoundary key={attempt} fallback={failure}>
-        <Suspense fallback={<WorldMessage failed={false} onExit={showPortfolio} />}>
-          <WorldExperience onExit={showPortfolio} onFatalError={() => setWorldFailed(true)} />
+    {started && !worldFailed && <div className={`world-host ${playable ? '' : 'world-inactive'}`} data-ready={entry.ready} inert={!playable || revealing} aria-hidden={!playable || revealing}>
+      <WorldErrorBoundary key={attempt} fallback={null} onError={markFailed}>
+        <Suspense fallback={null}>
+          <WorldExperience active={playable && !revealing} session={session} onPreparing={markPreparing} onPrepared={markReady} onExit={showPortfolio} onFatalError={markFailed} />
         </Suspense>
       </WorldErrorBoundary>
-    ) : <Portfolio />}
+    </div>}
+    {isWorld && (!entry.entered || worldFailed || revealing) && <OcarinaLoading key={attempt} ready={entry.ready} failed={worldFailed}
+      muted={muted} onMute={() => setMuted((value) => !value)} onEnter={requestEntry} onRetry={retry} leaving={playable} />}
+    {!isWorld && <Portfolio />}
     {!isWorld && <footer className="site-footer"><span>{portfolio.name}</span><span>Built for a quiet twilight.</span></footer>}
   </div>;
 }

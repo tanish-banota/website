@@ -5,22 +5,24 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const root = resolve(import.meta.dirname, '..');
-const output = resolve(root, 'preview', 'blender-character-final');
+const output = resolve(root, process.argv.find((argument) => argument.startsWith('--out='))?.slice('--out='.length)
+  || process.env.TWILIGHT_REVIEW_OUTPUT || 'preview/blender-character-final');
 mkdirSync(output, { recursive: true });
 const port = 53000 + Math.floor(Math.random() * 5000);
+const base = process.env.TWILIGHT_URL || `http://127.0.0.1:${port}/`;
 const browserPath = process.env.TWILIGHT_BROWSER || [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find(existsSync);
 if (!browserPath) throw new Error('Set TWILIGHT_BROWSER to Edge or Chrome');
-const server = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: root, stdio: 'ignore' });
+const server = process.env.TWILIGHT_URL ? null : spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: root, stdio: 'ignore' });
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const legDifference = (a, b) => Math.max(...a.legs.flatMap((values, index) => values.map((value, axis) => Math.abs(value - b.legs[index][axis]))));
 let browser;
 try {
   for (let attempt = 0; attempt < 300; attempt++) {
-    try { if ((await fetch(`http://127.0.0.1:${port}/`)).ok) break; } catch { /* Starting. */ }
+    try { if ((await fetch(base)).ok) break; } catch { /* Starting. */ }
     if (attempt === 299) throw new Error('Vite did not start');
     await pause(150);
   }
@@ -32,17 +34,22 @@ try {
     const visual = player?.getObjectByName('LinkVisual');
     const left = visual?.getObjectByName('LLegJ_5');
     const right = visual?.getObjectByName('RLegJ_9');
+    const animation = window.__twilightPlayerAnimation;
     const skinned = [];
     visual?.traverse((object) => { if (object.type === 'SkinnedMesh') skinned.push({ name: object.name, material: object.material.name,
       opacity: object.material.opacity, castsShadow: object.castShadow, visible: object.visible }); });
     return { position: { ...window.__twilightPlayerPosition.current }, visual: Boolean(visual),
-      placeholder: player?.getObjectByName('PlayerPlaceholder')?.visible,
+      placeholder: Boolean(player?.getObjectByName('PlayerFallback')),
       scale: visual?.scale.x, visualOffset: visual?.position.toArray(),
       legs: [left?.quaternion.toArray(), right?.quaternion.toArray()], heading: player?.rotation.y,
-      scene: window.__twilightRenderInfo?.scene, skinned };
+      scene: window.__twilightRenderInfo?.scene, skinned,
+      animation: animation && { idleTime: animation.idle.time, walkTime: animation.walk.time,
+        idleWeight: animation.idle.getEffectiveWeight(), walkWeight: animation.walk.getEffectiveWeight(),
+        bindings: animation.mixer._bindings.length,
+        walkTracks: animation.walk.getClip().tracks.slice(0, 3).map((track) => track.name) } };
   });
   const open = async (url) => {
-    await page.goto(`http://127.0.0.1:${port}/${url}`);
+    await page.goto(new URL(url, base).href);
     await page.waitForFunction(() => Boolean(window.__twilightPlayerPosition && window.__twilightRuntimeAsset));
     if (await page.locator('.world-guide-close').count()) await page.locator('.world-guide-close').click();
   };
@@ -60,10 +67,15 @@ try {
   await page.keyboard.down('w');
   await pause(320);
   const walking = await state();
+  const walkFrames = [walking];
+  for (let index = 0; index < 3; index++) {
+    await pause(120);
+    walkFrames.push(await state());
+  }
   await page.screenshot({ path: resolve(output, 'town-walk.png') });
   await page.keyboard.up('w');
   assert.ok(walking.position.z < arrival.position.z - 0.2, 'town movement stopped');
-  assert.ok(legDifference(walking, arrival) > 0.01, 'walk rig did not move');
+  assert.ok(walkFrames.some((frame) => frame.animation?.walkWeight > 0.5 && legDifference(frame, arrival) > 0.01), 'walk rig did not move');
   await pause(400);
   const stopped = await state();
   await page.screenshot({ path: resolve(output, 'town-stopped.png') });
@@ -137,5 +149,5 @@ try {
   await page.close();
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
 }

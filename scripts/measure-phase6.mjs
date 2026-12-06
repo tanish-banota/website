@@ -31,7 +31,7 @@ await command('Runtime.enable');
 await command('Page.enable');
 await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 const scene = process.argv.includes('--observatory') ? 'observatory' : 'town';
-await command('Page.navigate', { url: scene === 'town' ? 'http://127.0.0.1:5173/' : 'http://127.0.0.1:5173/?preview=observatory' });
+await command('Page.navigate', { url: scene === 'town' ? 'http://127.0.0.1:5173/?diagnostics=1' : 'http://127.0.0.1:5173/?preview=observatory&diagnostics=1' });
 await new Promise((resolve) => setTimeout(resolve, 1000));
 if (scene === 'town' && !(await evaluate("!!document.querySelector('canvas')"))) {
   await evaluate("document.querySelector('.view-switch button:last-child').click()");

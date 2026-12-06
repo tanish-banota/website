@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { isAbsolute, join, relative, resolve } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { isAbsolute, relative, resolve } from 'node:path';
+import { chromium } from 'playwright';
 
 const root = resolve(import.meta.dirname, '..');
 const appPort = 51000 + Math.floor(Math.random() * 10000);
@@ -14,10 +14,7 @@ const browserPath = process.env.TWILIGHT_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find(existsSync);
 if (!browserPath) throw new Error('Set TWILIGHT_BROWSER to a Chrome or Edge executable');
-const profile = await mkdtemp(join(tmpdir(), 'twilight-export-'));
 const vite = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(appPort), '--strictPort'], { cwd: root, stdio: 'ignore' });
-const browser = spawn(browserPath, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-browser.stderr.on('data', (chunk) => { if (process.env.TWILIGHT_EXPORT_DEBUG) process.stderr.write(chunk); });
 const delay = (ms) => new Promise((resolveDelay) => setTimeout(resolveDelay, ms));
 async function until(task, label) {
   const deadline = Date.now() + 60000;
@@ -28,32 +25,14 @@ async function until(task, label) {
   }
   throw new Error(`Timed out waiting for ${label}${last ? `: ${last.message}` : ''}`);
 }
-let socket;
+let browser;
 const keepAlive = setInterval(() => {}, 1000);
 try {
   await until(async () => (await fetch(appUrl)).ok, 'Vite');
-  const port = await until(async () => Number((await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]), 'browser debugger');
-  const target = await until(async () => (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((item) => item.type === 'page'), 'browser page');
-  socket = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((resolveOpen, reject) => { socket.onopen = resolveOpen; socket.onerror = reject; });
-  if (process.env.TWILIGHT_EXPORT_DEBUG) console.log('Connected to', target.webSocketDebuggerUrl);
-  let id = 0;
-  const pending = new Map();
-  socket.onmessage = ({ data }) => {
-    const message = JSON.parse(data);
-    if (!message.id) return;
-    const entry = pending.get(message.id);
-    pending.delete(message.id);
-    if (message.error) entry.reject(new Error(message.error.message)); else entry.resolve(message.result);
-  };
-  function command(method, params = {}) {
-    const next = ++id;
-    return new Promise((resolveCommand, reject) => {
-      pending.set(next, { resolve: resolveCommand, reject });
-      socket.send(JSON.stringify({ id: next, method, params }));
-      setTimeout(() => { if (pending.delete(next)) reject(new Error(`${method} timed out (socket ${socket.readyState})`)); }, 30000);
-    });
-  }
+  browser = await chromium.launch({ executablePath: browserPath, headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const cdp = await page.context().newCDPSession(page);
+  const command = (method, params = {}) => cdp.send(method, params);
   async function evaluate(expression) {
     const result = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
@@ -130,6 +109,9 @@ try {
     const preview = process.argv.find((arg) => arg.startsWith('--preview='))?.slice('--preview='.length) ?? 'style-sample';
     await command('Page.navigate', { url: preview === 'plaza' ? appUrl : `${appUrl}?preview=${encodeURIComponent(preview)}` });
     await until(() => evaluate('Boolean(window.__twilightRuntimeAsset)'), `${preview} GLB`);
+    await until(() => evaluate("Boolean(document.querySelector('.ocarina-entry button:not(:disabled)'))"), 'prepared town entry');
+    await evaluate("document.querySelector('.ocarina-entry button')?.click()");
+    await until(() => evaluate("!document.querySelector('.ocarina-loading')"), 'town entry fade');
     await evaluate("document.querySelector('.world-guide-close')?.click()");
     if (preview === 'lookout') {
       await until(() => evaluate("document.querySelector('.interaction-prompt')?.textContent?.includes('Look at the moon')"), 'lookout prompt');
@@ -167,9 +149,7 @@ try {
   }
 } finally {
   clearInterval(keepAlive);
-  socket?.close();
-  browser.kill();
+  await browser?.close();
   vite.kill();
   await delay(300);
-  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }

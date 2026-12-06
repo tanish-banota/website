@@ -1,0 +1,1684 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "arrival": {
+    "position": {
+      "x": 0,
+      "z": 9.6
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        4.353205130218493e-15,
+        9.139112933098659e-8,
+        -4.763273864227813e-8,
+        1
+      ],
+      [
+        -1.3250581086196329e-15,
+        -2.7818160219794663e-8,
+        -4.763288075082528e-8,
+        1
+      ]
+    ],
+    "heading": 0,
+    "scene": "town",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.17306669855117782,
+      "walkTime": 0.7722400000333783,
+      "idleWeight": 1,
+      "walkWeight": 0,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "walking": {
+    "position": {
+      "x": 0,
+      "z": 8.548200000286105
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        -2.072494919976222e-9,
+        9.136763255135324e-8,
+        -0.022677294894772014,
+        0.9997428370817404
+      ],
+      [
+        -6.308406391562765e-10,
+        -2.781100682163161e-8,
+        0.022677195628441386,
+        0.9997428393334101
+      ]
+    ],
+    "heading": 3.141592653589793,
+    "scene": "town",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.7543666985034941,
+      "walkTime": 0.06281837288140948,
+      "idleWeight": 0.06599854023850016,
+      "walkWeight": 0.9340014597614998,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "stopped": {
+    "position": {
+      "x": 0,
+      "z": 6.7500000000000036
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        -6.598818087196245e-13,
+        9.1391129330345e-8,
+        -0.000007315679516925807,
+        0.9999999999732363
+      ],
+      [
+        -2.0350876079818492e-13,
+        -2.781816021917799e-8,
+        0.000007220412882961619,
+        0.9999999999739325
+      ]
+    ],
+    "heading": 3.141592653589793,
+    "scene": "town",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 1.7707666985988613,
+      "walkTime": 0.0406017461895904,
+      "idleWeight": 0.9987856780760346,
+      "walkWeight": 0.0012143219239654618,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "edge": {
+    "position": {
+      "x": 12.6,
+      "z": 8
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        2.5870985114158097e-15,
+        9.139112933098708e-8,
+        -6.136410826091308e-8,
+        0.9999999999999992
+      ],
+      [
+        5.289061589311578e-16,
+        -2.7818160219794494e-8,
+        -3.3901513819707686e-8,
+        1.0000000000000004
+      ]
+    ],
+    "heading": 3.141592653589793,
+    "scene": "town",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.35393339705467197,
+      "walkTime": 0.2563767461895905,
+      "idleWeight": 0.9999999345539977,
+      "walkWeight": 6.544600223454869e-8,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "blocked": {
+    "position": {
+      "x": 12.6,
+      "z": 8
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        4.353092773478783e-15,
+        9.139112933098611e-8,
+        -4.763362361718045e-8,
+        0.9999999999999948
+      ],
+      [
+        -1.3246874491804983e-15,
+        -2.7818160219794623e-8,
+        -4.7631995775844786e-8,
+        0.9999999999999986
+      ]
+    ],
+    "heading": 3.141592653589793,
+    "scene": "town",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.8202333970069882,
+      "walkTime": 0.41958174617290106,
+      "idleWeight": 0.9999999999613306,
+      "walkWeight": 3.866945282484887e-11,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "interior": {
+    "position": {
+      "x": 0,
+      "z": 1.4
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        4.353205130218493e-15,
+        9.139112933098659e-8,
+        -4.763273864227813e-8,
+        1
+      ],
+      [
+        -1.3250581086196329e-15,
+        -2.7818160219794663e-8,
+        -4.763288075082528e-8,
+        1
+      ]
+    ],
+    "heading": 0,
+    "scene": "observatory",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.9902000000476837,
+      "walkTime": 0.3465700000166893,
+      "idleWeight": 1,
+      "walkWeight": 0,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "interiorWalk": {
+    "position": {
+      "x": -0.8513999998569488,
+      "z": 1.4
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        -1.1747292360742362e-8,
+        9.085144528550585e-8,
+        -0.10851556659003715,
+        0.9940947672513136
+      ],
+      [
+        1.9960453202502053e-8,
+        -2.7653889028607213e-8,
+        0.1085154538605124,
+        0.9940947749850105
+      ]
+    ],
+    "heading": -1.5707963267948966,
+    "scene": "observatory",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 1.6642000000476844,
+      "walkTime": 0.35930668644905084,
+      "idleWeight": 0.072650475724364,
+      "walkWeight": 0.927349524275636,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "interiorStop": {
+    "position": {
+      "x": -2.0999999999999996,
+      "z": 1.4
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        1.0289108578532737e-11,
+        9.13911281602501e-8,
+        0.00016025239697313811,
+        0.999999987159597
+      ],
+      [
+        -1.364667714983256e-11,
+        -2.7818159863198464e-8,
+        -0.0001603476588327557,
+        0.9999999871443181
+      ]
+    ],
+    "heading": -1.5707963267948966,
+    "scene": "observatory",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.48016669845581167,
+      "walkTime": 0.7180583730697626,
+      "idleWeight": 0.9990592706029321,
+      "walkWeight": 0.0009407293970679285,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "turned": {
+    "position": {
+      "x": -1.3493999998569481,
+      "z": 1.4
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        9.604515353816238e-9,
+        9.08244615699493e-8,
+        0.11118701291038978,
+        0.9937995124787518
+      ],
+      [
+        -2.539266056560473e-9,
+        -2.764567536962662e-8,
+        -0.11118709957109801,
+        0.9937995028873823
+      ]
+    ],
+    "heading": 1.5707963267948966,
+    "scene": "observatory",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 0.7303666985034953,
+      "walkTime": 0.5102250597238537,
+      "idleWeight": 0.0798354230104158,
+      "walkWeight": 0.9201645769895842,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "reducedMotion": {
+    "position": {
+      "x": 0.3507000002861033,
+      "z": 1.4
+    },
+    "visual": true,
+    "placeholder": false,
+    "scale": 0.12396008782020686,
+    "visualOffset": [
+      0,
+      0,
+      0
+    ],
+    "legs": [
+      [
+        4.353205130218493e-15,
+        9.139112933098659e-8,
+        -4.763273864227813e-8,
+        1
+      ],
+      [
+        -1.3250581086196329e-15,
+        -2.7818160219794663e-8,
+        -4.763288075082528e-8,
+        1
+      ]
+    ],
+    "heading": 1.5707963267948966,
+    "scene": "observatory",
+    "skinned": [
+      {
+        "name": "Object_7",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_9",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_11",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_13",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_15",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_17",
+        "material": "equipment_held_hidden",
+        "opacity": 0,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_19",
+        "material": "equipment",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_21",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_23",
+        "material": "skin",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_25",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_27",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_29",
+        "material": "material",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_31",
+        "material": "mouth0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_33",
+        "material": "eyebrow0",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_35",
+        "material": "pupil",
+        "opacity": 1,
+        "castsShadow": false,
+        "visible": true
+      },
+      {
+        "name": "Object_37",
+        "material": "clothes",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      },
+      {
+        "name": "Object_39",
+        "material": "hair",
+        "opacity": 1,
+        "castsShadow": true,
+        "visible": true
+      }
+    ],
+    "animation": {
+      "idleTime": 1.4633666985034957,
+      "walkTime": 0.6139167462587355,
+      "idleWeight": 1,
+      "walkWeight": 0,
+      "bindings": 261,
+      "walkTracks": [
+        "GLTF_created_0_rootJoint.position",
+        "GLTF_created_0_rootJoint.quaternion",
+        "GLTF_created_0_rootJoint.scale"
+      ]
+    }
+  },
+  "fallback": {
+    "position": {
+      "x": 0,
+      "z": 9.6
+    },
+    "visual": false,
+    "placeholder": true,
+    "legs": [
+      null,
+      null
+    ],
+    "heading": 0,
+    "scene": "town",
+    "skinned": [],
+    "animation": null
+  },
+  "fallbackMove": {
+    "position": {
+      "x": 0,
+      "z": 8.798700000286106
+    },
+    "visual": false,
+    "placeholder": true,
+    "legs": [
+      null,
+      null
+    ],
+    "heading": 3.141592653589793,
+    "scene": "town",
+    "skinned": [],
+    "animation": null
+  },
+  "interiorFallback": {
+    "position": {
+      "x": 0,
+      "z": 1.4
+    },
+    "visual": false,
+    "placeholder": true,
+    "legs": [
+      null,
+      null
+    ],
+    "heading": 0,
+    "scene": "observatory",
+    "skinned": [],
+    "animation": null
+  }
+}

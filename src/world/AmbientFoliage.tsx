@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { ConeGeometry, MeshStandardMaterial } from 'three';
 import type { Group } from 'three';
 import { paint } from './palette';
+import { prefersReducedMotion, subscribeReducedMotion } from './reducedMotion';
 
 // A few foreground shoots move independently of the static, exported town kit.
 const leaf = new ConeGeometry(0.12, 0.35, 5);
@@ -14,11 +15,21 @@ const sites: Array<[number, number, number]> = [
 
 export function AmbientFoliage() {
   const shoots = useRef<Group[]>([]);
-  useFrame(({ clock }) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animationTime = useRef(0);
+  useEffect(() => subscribeReducedMotion((reduced) => {
+    if (!reduced) return;
+    for (const shoot of shoots.current) {
+      shoot.rotation.z = 0;
+      shoot.rotation.x = 0;
+    }
+  }), []);
+  useFrame((_, delta) => {
+    if (prefersReducedMotion()) return;
+    animationTime.current += Math.min(delta, 0.05);
+    const time = animationTime.current;
     shoots.current.forEach((shoot, index) => {
-      shoot.rotation.z = reduced ? 0 : Math.sin(clock.elapsedTime * 0.58 + index * 1.7) * 0.035;
-      shoot.rotation.x = reduced ? 0 : Math.sin(clock.elapsedTime * 0.47 + index * 2.1) * 0.025;
+      shoot.rotation.z = Math.sin(time * 0.58 + index * 1.7) * 0.035;
+      shoot.rotation.x = Math.sin(time * 0.47 + index * 2.1) * 0.025;
     });
   });
   return <group name="AmbientFoliage">
