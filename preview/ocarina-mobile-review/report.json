@@ -1,0 +1,37 @@
+[
+  {
+    "viewport": "320x568",
+    "touchSequence": true,
+    "wrongNoteReset": true,
+    "centered24pxArrows": true,
+    "minimum44pxTargets": true
+  },
+  {
+    "viewport": "375x667",
+    "touchSequence": true,
+    "wrongNoteReset": true,
+    "centered24pxArrows": true,
+    "minimum44pxTargets": true
+  },
+  {
+    "viewport": "390x844",
+    "touchSequence": true,
+    "wrongNoteReset": true,
+    "centered24pxArrows": true,
+    "minimum44pxTargets": true
+  },
+  {
+    "viewport": "430x932",
+    "touchSequence": true,
+    "wrongNoteReset": true,
+    "centered24pxArrows": true,
+    "minimum44pxTargets": true
+  },
+  {
+    "viewport": "844x390",
+    "touchSequence": true,
+    "wrongNoteReset": true,
+    "centered24pxArrows": true,
+    "minimum44pxTargets": true
+  }
+]

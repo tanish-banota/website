@@ -61,7 +61,10 @@ try {
   assert.deepEqual(await page.evaluate(() => window.__ocarinaAudioReview.notes.map(Math.round)), [440, 698, 587, 440]);
   await page.locator('.ocarina-note').nth(1).click();
   for (const index of [2, 3, 4, 5]) await page.locator('.ocarina-note').nth(index).click();
-  await page.getByText('Melody complete — preparing the town…').waitFor();
+  await page.getByText('You played the Song of Time!').waitFor();
+  assert.equal(await page.locator('.ocarina-note.complete').count(), 6);
+  await page.screenshot({ path: resolve(output, 'song-success.png') });
+  await page.getByText('Preparing the town…', { exact: true }).waitFor({ timeout: 20000 });
   assert.equal(await page.evaluate(() => window.__ocarinaAudioReview.notes.length), 4, 'mute preserves visuals without new voices');
   await page.waitForFunction(() => window.__ocarinaAudioReview.contexts[0].state === 'suspended');
   await page.waitForFunction(() => Boolean(window.__twilightPlayerPosition));

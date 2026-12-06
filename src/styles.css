@@ -123,3 +123,41 @@
 .ocarina-staff{border:0;margin:0;min-width:0}
 .ocarina-reload{margin-top:1rem;border:0;border-bottom:1px solid #c4b9ce;background:transparent;color:#f3ebdd;font-size:.85rem}
 @media(max-width:650px){.ocarina-note{width:44px;height:44px}}
+
+/* Mobile ocarina: explicit touch keys and identical, centered vector arrows. */
+.ocarina-note,.ocarina-key{appearance:none;-webkit-appearance:none;touch-action:manipulation}
+.ocarina-note svg,.ocarina-key svg{display:block;width:24px;height:24px;pointer-events:none}
+.ocarina-touch-keys,.ocarina-touch-help{display:none}
+.ocarina-key{display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px solid #edbc70;border-radius:50%;background:#33283f;color:#f3ebdd}
+.ocarina-key:active{background:#edbc70;color:#29213f}
+.ocarina-key:disabled{opacity:.5;cursor:default}
+@media(max-width:650px),(pointer:coarse){
+  .ocarina-touch-help{display:inline}
+  .ocarina-keyboard-help{display:none}
+  .ocarina-touch-keys{display:flex;justify-content:center;gap:1.25rem;border:0;padding:0;margin:0 0 1.1rem;min-width:0}
+  .ocarina-help{margin-bottom:1rem}
+}
+@media(max-width:650px){
+  .ocarina-loading{padding:5.5rem 1rem 4.5rem}
+  .ocarina-art{width:min(195px,50vw);margin:.75rem 0 1rem;max-height:24svh}
+  .ocarina-heading h1{font-size:2.25rem}
+  .ocarina-heading .eyebrow{margin-bottom:.6rem}
+  .ocarina-heading>p:last-child{font-size:.95rem}
+  .ocarina-staff{padding:0;min-height:64px}
+  .ocarina-staff .staff-clef{display:none}
+  .ocarina-help{margin:.65rem 0 .85rem;font-size:.78rem}
+}
+@media(max-width:650px) and (max-height:700px){
+  .ocarina-loading{padding-top:5rem;padding-bottom:4rem}
+  .ocarina-heading .eyebrow{display:none}
+  .ocarina-heading h1{font-size:1.9rem;margin-bottom:.4rem}
+  .ocarina-heading>p:last-child{font-size:.85rem}
+  .ocarina-art{max-height:15svh;margin:.4rem 0 .6rem}
+  .ocarina-staff{min-height:54px}
+  .ocarina-help{margin:.4rem 0 .6rem;font-size:.7rem}
+  .ocarina-key{width:48px;height:48px}
+  .ocarina-touch-keys{margin-bottom:.7rem}
+  .ocarina-entry{padding-top:.65rem;gap:.65rem}
+  .ocarina-entry p{font-size:.8rem}
+  .ocarina-entry button{padding:.75rem 1rem}
+}
