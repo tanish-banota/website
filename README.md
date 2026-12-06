@@ -4,6 +4,10 @@ A portfolio that opens in a small, explorable 3D town. Walk to a landmark to ope
 
 The town stays at twilight. The clock is decorative; there is no countdown, day cycle, quest, or reset.
 
+The exterior has a permanent dusk sun, a peach-to-lavender/purple procedural sky, and lightweight distant ridges that conceal the northern ground edge. Walking north smoothly lowers the camera pitch to reveal the horizon; walking south reverses it without interrupting movement. The sun and warm shadow-casting light share a fixed direction. Cool fill retains readable paths, entrances, and material colors; the observatory keeps its original blue/purple lighting. The moon remains exclusive to the E-triggered lookout, which keeps its own horizon composition. No clock, texture downloads, bloom pass, or per-frame React state is involved.
+
+Run `node scripts/review-dusk.mjs --production` after building to check north/south movement, stationary camera settling, lookout/interior transitions, saved-state restoration, and portrait touch layout. Before/after plaza and northern captures, renderer statistics, and the walkthrough report are in `preview/dusk-review/`. Dusk composition lives in `src/world/dusk.ts` and `DuskAtmosphere.tsx`; the existing follow camera and world lights consume it.
+
 ## Start the project
 
 Use Node.js 22.20.0 or a compatible current Node 22 release.

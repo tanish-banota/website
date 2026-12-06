@@ -6,7 +6,8 @@ import { northLookout } from './collision';
 import type { Point } from './collision';
 import type { SceneId } from './interactions';
 import { interiorCameraOffset, interiorCameraPreset } from './interiorCamera';
-import { townCameraFocus, townCameraOffset, townCameraZoom } from './townCamera';
+import { townCameraFocus, townCameraZoom } from './townCamera';
+import { duskCamera } from './dusk';
 
 const lookoutPosition = new Vector3(northLookout.x, 5.1, northLookout.z + 4.1);
 const lookoutTarget = new Vector3(northLookout.x, 10.5, northLookout.z - 20.2);
@@ -39,9 +40,10 @@ export function FollowCamera({ position, spawn, scene, active, lookoutActive }: 
       focus.current.set(0, interiorCameraPreset.targetHeight, interiorCameraPreset.targetZ);
     } else {
       const target = townCameraFocus(position.current, size.width, size.height, townCameraZoom(size.width, size.height));
-      camera.position.set(target.x, townCameraOffset.height, target.z + townCameraOffset.depth);
-      camera.lookAt(target.x, 0, target.z);
-      focus.current.set(target.x, 0, target.z);
+      const dusk = duskCamera(position.current.z);
+      camera.position.set(target.x, dusk.height + dusk.targetHeight, target.z + dusk.depth);
+      camera.lookAt(target.x, dusk.targetHeight, target.z);
+      focus.current.set(target.x, dusk.targetHeight, target.z);
     }
   }, [camera, scene, spawn, active]);
 
@@ -77,8 +79,9 @@ export function FollowCamera({ position, spawn, scene, active, lookoutActive }: 
       return;
     }
     const target = townCameraFocus(position.current, size.width, size.height, zoom);
-    destination.current.set(target.x, townCameraOffset.height, target.z + townCameraOffset.depth);
-    townTarget.current.set(target.x, 0, target.z);
+    const dusk = duskCamera(position.current.z);
+    destination.current.set(target.x, dusk.height + dusk.targetHeight, target.z + dusk.depth);
+    townTarget.current.set(target.x, dusk.targetHeight, target.z);
     const moved = approach(camera.position, destination.current, follow);
     const aimed = approach(focus.current, townTarget.current, follow);
     if (moved || aimed) camera.lookAt(focus.current);

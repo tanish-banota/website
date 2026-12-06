@@ -1,0 +1,242 @@
+{
+  "before": false,
+  "production": true,
+  "captures": [
+    {
+      "name": "spawn",
+      "position": [
+        0,
+        9.6
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 265,
+        "triangles": 188720,
+        "geometries": 168,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          0,
+          18,
+          24.072310676419825
+        ]
+      },
+      "direction": [
+        0,
+        -0.6689647316224497,
+        -0.7432941462471664
+      ],
+      "sun": true
+    },
+    {
+      "name": "plaza",
+      "position": [
+        0,
+        5.1
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 280,
+        "triangles": 191252,
+        "geometries": 173,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          0,
+          18,
+          17.71819380290951
+        ]
+      },
+      "direction": [
+        0,
+        -0.6689647316224497,
+        -0.7432941462471664
+      ],
+      "sun": true
+    },
+    {
+      "name": "north-approach",
+      "position": [
+        -4.1,
+        -8.5
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 259,
+        "triangles": 188712,
+        "geometries": 174,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          -3.4849999999999994,
+          14.203125,
+          14.719078440920947
+        ]
+      },
+      "direction": [
+        0,
+        -0.4067049872972575,
+        -0.9135595510460922
+      ],
+      "sun": true
+    },
+    {
+      "name": "north",
+      "position": [
+        -3.7,
+        -12.4
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 257,
+        "triangles": 188384,
+        "geometries": 174,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          -3.145,
+          13.5,
+          15.344078440920947
+        ]
+      },
+      "direction": [
+        0,
+        -0.35112344158839176,
+        -0.9363291775690445
+      ],
+      "sun": true
+    },
+    {
+      "name": "north-east",
+      "position": [
+        10,
+        -12.5
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 225,
+        "triangles": 183828,
+        "geometries": 174,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          7.18,
+          13.5,
+          15.344078440920947
+        ]
+      },
+      "direction": [
+        0,
+        -0.35112344158839176,
+        -0.9363291775690445
+      ],
+      "sun": true
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -11,
+        -12.5
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 235,
+        "triangles": 169620,
+        "geometries": 174,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          -7.18,
+          13.5,
+          15.344078440920947
+        ]
+      },
+      "direction": [
+        0,
+        -0.35112344158839176,
+        -0.9363291775690445
+      ],
+      "sun": true
+    },
+    {
+      "name": "mobile-plaza",
+      "position": [
+        0,
+        5.1
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 225,
+        "triangles": 181680,
+        "geometries": 154,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          0,
+          18,
+          17.71819380290951
+        ]
+      },
+      "direction": [
+        0,
+        -0.6689647316224497,
+        -0.7432941462471664
+      ],
+      "sun": true
+    },
+    {
+      "name": "mobile-north",
+      "position": [
+        -3.7,
+        -12.4
+      ],
+      "render": {
+        "scene": "town",
+        "calls": 240,
+        "triangles": 170564,
+        "geometries": 159,
+        "textures": 33,
+        "moon": false,
+        "water": true,
+        "camera": [
+          -3.145,
+          13.5,
+          18.45144397224934
+        ]
+      },
+      "direction": [
+        0,
+        -0.35112344158839176,
+        -0.9363291775690445
+      ],
+      "sun": true
+    }
+  ],
+  "checks": [
+    "Northward walking reveals the horizon without interaction; southward walking reverses camera pitch; stationary boundary settles without jitter",
+    "Moon stays interaction-only; lookout return, observatory loop, portfolio position and northern camera restoration pass",
+    "Portrait touch HUD and player stay visible; no horizontal overflow"
+  ],
+  "performance": {
+    "fps": 60.0132625994695,
+    "scene": "town",
+    "calls": 225,
+    "triangles": 183828,
+    "geometries": 174,
+    "textures": 33,
+    "moon": false,
+    "water": true,
+    "camera": [
+      7.18,
+      13.5,
+      15.344078440920947
+    ]
+  }
+}

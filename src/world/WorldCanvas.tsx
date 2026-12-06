@@ -22,6 +22,8 @@ import { LookoutHorizon } from './LookoutHorizon';
 import { townCameraZoom } from './townCamera';
 import { TownLayoutOverlay } from './TownLayoutOverlay';
 import type { WorldSession } from './worldSession';
+import { DuskAtmosphere } from './DuskAtmosphere';
+import { duskLight } from './dusk';
 
 // Prepare the actual world, including the attached skinned player and runtime
 // water. One covered render also uploads geometry and builds shadow maps.
@@ -183,16 +185,16 @@ export function WorldCanvas({ scene, spawn, session, active, playerReady, onPrep
         <SceneCamera scene={scene} spawn={spawn} />
         <ReflectionEnvironment sceneId={scene} />
         {diagnostics && <PerformanceProbe scene={scene} />}
-        <ambientLight intensity={scene === 'town' ? 0.29 : 0.22} color="#8791BB" />
-        <hemisphereLight args={['#A4AAD2', '#546A73', scene === 'town' ? 0.5 : 0.38]} />
+        <ambientLight intensity={scene === 'town' ? 0.5 : 0.22} color={scene === 'town' ? '#C2B9CA' : '#8791BB'} />
+        <hemisphereLight args={['#A4AAD2', '#546A73', scene === 'town' ? 0.8 : 0.38]} />
         <directionalLight position={[-6, 9, -5]} intensity={scene === 'town' ? 0.42 : 0.38} color="#8399C9" />
         <directionalLight
-          position={[8, 14, 6]}
-          intensity={scene === 'town' ? 1.35 : 0.72}
-          color={scene === 'town' ? '#EEC99D' : '#F7D9A2'}
+          position={scene === 'town' ? duskLight : [8, 14, 6]}
+          intensity={scene === 'town' ? 2 : 0.72}
+          color={scene === 'town' ? '#F4D1A5' : '#F7D9A2'}
           castShadow
           shadow-normalBias={0.025}
-          shadow-radius={1.6}
+          shadow-radius={scene === 'town' ? 2.4 : 1.6}
           shadow-mapSize-width={2048}
           shadow-mapSize-height={2048}
           shadow-camera-left={-14}
@@ -200,8 +202,9 @@ export function WorldCanvas({ scene, spawn, session, active, playerReady, onPrep
           shadow-camera-top={14}
           shadow-camera-bottom={-14}
           shadow-camera-near={1}
-          shadow-camera-far={45}
+          shadow-camera-far={scene === 'town' ? 85 : 45}
         />
+        {scene === 'town' && <DuskAtmosphere visible={!lookoutActive} />}
         {scene === 'town' && !lookoutActive && <>
           <pointLight position={[0, 2.5, -1.5]} intensity={3.2} distance={5} color="#EDBC70" />
           <pointLight position={[4.6, 2.5, 2.1]} intensity={3.2} distance={5} color="#EDBC70" />
