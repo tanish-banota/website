@@ -1,0 +1,38 @@
+{
+  "results": [
+    "Cold UI, wrong-note reset, held-key repeat, muted touch melody, no player movement while loading",
+    "Song before readiness auto-enters; warm return preserves facing/position, clears movement, pauses animation, keeps one canvas",
+    "Prepared observatory transitions and location retention, warm navigation, lookout reveal and navigation cancellation, reduced motion",
+    "One shared audio context, expected pitches, no autoplay or muted voices, blur reset, repeated navigation without duplicate model loads/canvases",
+    "Manual entry without notes as soon as renderer is ready",
+    "Song after readiness enters",
+    "Mobile fits; portfolio departure cancels pending song entry; background completion stays in portfolio; warm load skips UI",
+    "Required-asset failure offers retry; retry recovers; portfolio remains accessible"
+  ],
+  "requests": [
+    "/models/toon_link_animated.glb",
+    "/models/town.glb",
+    "/models/observatory.glb",
+    "/models/majoras-moon.glb",
+    "/models/toon_link_animated.glb",
+    "/models/town.glb",
+    "/models/majoras-moon.glb",
+    "/models/observatory.glb",
+    "/models/toon_link_animated.glb",
+    "/models/town.glb",
+    "/models/majoras-moon.glb",
+    "/models/observatory.glb",
+    "/models/toon_link_animated.glb",
+    "/models/town.glb",
+    "/models/observatory.glb",
+    "/models/majoras-moon.glb",
+    "/models/toon_link_animated.glb",
+    "/models/town.glb",
+    "/models/town.glb",
+    "/models/majoras-moon.glb",
+    "/models/observatory.glb"
+  ],
+  "errors": [
+    "Could not load /models/town.glb: Failed to fetch"
+  ]
+}

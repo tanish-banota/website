@@ -1,10 +1,11 @@
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { MutableRefObject } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { useFrame } from '@react-three/fiber';
 import { OrthographicCamera, useGLTF } from '@react-three/drei';
 import { Mesh, PMREMGenerator, Texture } from 'three';
+import type { Group, Object3D } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { lookoutMoonZ, northLookout } from './collision';
 import type { Point } from './collision';
@@ -23,27 +24,32 @@ import { townCameraZoom } from './townCamera';
 import { TownLayoutOverlay } from './TownLayoutOverlay';
 import type { WorldSession } from './worldSession';
 import { DuskAtmosphere } from './DuskAtmosphere';
-import { duskLight } from './dusk';
+import { installPreparationDiagnostics, measureAsync, measureWork } from './preparationDiagnostics';
+import { DestinationPreparation } from './DestinationPreparation';
+import type { PreparedDestination } from './DestinationPreparation';
 
 // Prepare the actual world, including the attached skinned player and runtime
 // water. One covered render also uploads geometry and builds shadow maps.
 function PrepareWorld({ ready, onReady, onError }: { ready: boolean; onReady: () => void; onError: () => void }) {
   const { gl, scene, camera } = useThree();
+  const bootPrepared = useRef(false);
   useEffect(() => {
     if (!ready) return;
+    if (bootPrepared.current) { onReady(); return; }
     let cancelled = false;
     const frame = requestAnimationFrame(() => {
       void (async () => {
-        scene.traverse((object) => {
+        measureWork('renderer.textures', () => scene.traverse((object) => {
           if (!(object instanceof Mesh)) return;
           const materials = Array.isArray(object.material) ? object.material : [object.material];
           for (const material of materials) for (const value of Object.values(material)) {
             if (value instanceof Texture) gl.initTexture(value);
           }
-        });
-        await gl.compileAsync(scene, camera);
+        }));
+        await measureAsync('renderer.compile.elapsed', () => gl.compileAsync(scene, camera));
         if (cancelled) return;
         gl.render(scene, camera);
+        bootPrepared.current = true;
         onReady();
       })().catch(() => { if (!cancelled) onError(); });
     });
@@ -69,7 +75,7 @@ function ReflectionEnvironment({ sceneId }: { sceneId: SceneId }) {
   useEffect(() => {
     const generator = new PMREMGenerator(gl);
     const room = new RoomEnvironment();
-    const reflectionTarget = generator.fromScene(room);
+    const reflectionTarget = measureWork('environment.pmrem', () => generator.fromScene(room));
     const previous = scene.environment;
     const previousIntensity = scene.environmentIntensity;
     scene.environment = reflectionTarget.texture;
@@ -87,6 +93,7 @@ function ReflectionEnvironment({ sceneId }: { sceneId: SceneId }) {
 
 function PerformanceProbe({ scene }: { scene: SceneId }) {
   const { gl, scene: threeScene, camera } = useThree();
+  useEffect(() => installPreparationDiagnostics(gl), [gl]);
   const sample = useRef({ started: 0, frames: 0, calls: 0, triangles: 0, scene });
   useFrame(() => {
     (window as Window & { __twilightRenderInfo?: { scene: SceneId; calls: number; triangles: number; geometries: number; textures: number; moon: boolean; water: boolean; camera: number[] } }).__twilightRenderInfo = {
@@ -95,8 +102,8 @@ function PerformanceProbe({ scene }: { scene: SceneId }) {
       triangles: gl.info.render.triangles,
       geometries: gl.info.memory.geometries,
       textures: gl.info.memory.textures,
-      moon: Boolean(threeScene.getObjectByName('LookoutMoon')),
-      water: Boolean(threeScene.getObjectByName('FountainWater')),
+      moon: visibleInTree(threeScene.getObjectByName('LookoutMoon')),
+      water: visibleInTree(threeScene.getObjectByName('FountainWater')),
       camera: camera.position.toArray(),
     };
     const now = performance.now();
@@ -141,13 +148,14 @@ function SceneCamera({ scene, spawn }: { scene: SceneId; spawn: Point }) {
   );
 }
 
-export function WorldCanvas({ scene, spawn, session, active, playerReady, onPrepared, enabled, paused, sceneReady, touchMovement, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onSceneReady, onMoonAssetError, onMoonReady, onPlayerVisualState, onFatalError }: {
+type WorldCanvasProps = {
   scene: SceneId;
   spawn: Point;
   session: MutableRefObject<WorldSession | null>;
   active: boolean;
   playerReady: boolean;
   onPrepared: () => void;
+  onPreparationService: (service: DestinationPreparation | null) => void;
   enabled: boolean;
   paused: boolean;
   sceneReady: boolean;
@@ -157,86 +165,88 @@ export function WorldCanvas({ scene, spawn, session, active, playerReady, onPrep
   onOpenPanel: (anchor: Anchor) => void;
   onAssetError: () => void;
   onSceneReady: () => void;
-  onMoonAssetError: () => void;
-  onMoonReady: () => void;
   onPlayerVisualState: (state: 'ready' | 'failed') => void;
   onFatalError: () => void;
-}) {
+};
+
+function visibleInTree(object?: Object3D) {
+  if (!object) return false;
+  for (let node: Object3D | null = object; node; node = node.parent) if (!node.visible) return false;
+  return true;
+}
+
+function DestinationModel({ destination, service, active }: { destination: PreparedDestination; service: DestinationPreparation; active: boolean }) {
+  const root = useRef<Group>(null);
+  const loaded = useCallback(() => { if (root.current) service.loaded(destination, root.current); }, [service, destination]);
+  return <group ref={root} name={`Prepared-${destination}`}>
+    {destination === 'moon' ? <>
+      <SketchfabMoon position={[northLookout.x, 15.3, lookoutMoonZ]} onReady={loaded} />
+      <LookoutHorizon />
+    </> : <ReadyScene onReady={loaded}><ModelAsset file="observatory.glb" active={active} /></ReadyScene>}
+  </group>;
+}
+
+function WorldRuntime({ scene, spawn, session, active, playerReady, onPrepared, onPreparationService, enabled, sceneReady, touchMovement, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onSceneReady, onPlayerVisualState, onFatalError }: WorldCanvasProps) {
+  const { gl, scene: world } = useThree();
+  const service = useMemo(() => new DestinationPreparation(gl, world), [gl, world]);
+  const destinations = useSyncExternalStore(service.subscribe, service.getSnapshot);
+  const [townReady, setTownReady] = useState(false);
+  const markTownReady = useCallback(() => setTownReady(true), []);
+  const townMounted = useRef(scene === 'town');
+  if (scene === 'town') townMounted.current = true;
+  useEffect(() => {
+    const release = service.retain(); onPreparationService(service);
+    return () => { onPreparationService(null); release(); };
+  }, [service, onPreparationService]);
   const playerPosition = useRef({ ...spawn });
   const exportMode = import.meta.env.DEV && new URLSearchParams(window.location.search).get('asset-export') === scene;
   const diagnostics = new URLSearchParams(window.location.search).has('diagnostics');
   const layoutDebug = import.meta.env.DEV && new URLSearchParams(window.location.search).has('layout-debug');
+  useEffect(() => {
+    if (scene === 'town' && townReady) onSceneReady();
+    if (scene === 'observatory' && !exportMode) {
+      if (destinations.observatory.phase === 'ready') onSceneReady();
+      else void service.request('observatory').catch(onFatalError);
+    }
+  }, [scene, townReady, destinations.observatory.phase, exportMode, service, onSceneReady, onFatalError]);
+  const prepared = useCallback(() => {
+    onPrepared();
+    if (!exportMode) service.startBackground();
+  }, [onPrepared, service, exportMode]);
 
-  return (
-    <div className="world-canvas" aria-hidden="true">
-      <Canvas
-        frameloop={paused ? 'never' : 'always'}
-        shadows
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true }}
-        onCreated={({ gl }) => {
-          gl.setClearColor('#29213F', 0);
-          gl.domElement.addEventListener('webglcontextlost', (event) => {
-            event.preventDefault();
-            onFatalError();
-          }, { once: true });
-        }}
-      >
+  return <>
         <SceneCamera scene={scene} spawn={spawn} />
         <ReflectionEnvironment sceneId={scene} />
         {diagnostics && <PerformanceProbe scene={scene} />}
-        <ambientLight intensity={scene === 'town' ? 0.5 : 0.22} color={scene === 'town' ? '#C2B9CA' : '#8791BB'} />
-        <hemisphereLight args={['#A4AAD2', '#546A73', scene === 'town' ? 0.8 : 0.38]} />
-        <directionalLight position={[-6, 9, -5]} intensity={scene === 'town' ? 0.42 : 0.38} color="#8399C9" />
-        <directionalLight
-          position={scene === 'town' ? duskLight : [8, 14, 6]}
-          intensity={scene === 'town' ? 2 : 0.72}
-          color={scene === 'town' ? '#F4D1A5' : '#F7D9A2'}
-          castShadow
-          shadow-normalBias={0.025}
-          shadow-radius={scene === 'town' ? 2.4 : 1.6}
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
-          shadow-camera-left={-14}
-          shadow-camera-right={14}
-          shadow-camera-top={14}
-          shadow-camera-bottom={-14}
-          shadow-camera-near={1}
-          shadow-camera-far={scene === 'town' ? 85 : 45}
-        />
-        {scene === 'town' && <DuskAtmosphere visible={!lookoutActive} />}
-        {scene === 'town' && !lookoutActive && <>
-          <pointLight position={[0, 2.5, -1.5]} intensity={3.2} distance={5} color="#EDBC70" />
-          <pointLight position={[4.6, 2.5, 2.1]} intensity={3.2} distance={5} color="#EDBC70" />
-          <pointLight position={[-5.95, 2.4, -3.9]} intensity={3.5} distance={4.5} color="#EDBC70" />
-        </>}
-        {scene === 'observatory' && <>
-          <pointLight position={[1.1, 2, -2]} intensity={1.4} distance={4.5} color="#6FCAEC" />
-          <pointLight position={[-2.75, 1.8, -2.9]} intensity={0.55} distance={3.2} color="#EDBC70" />
-          <pointLight position={[2.75, 1.8, -2.9]} intensity={0.55} distance={3.2} color="#EDBC70" />
-        </>}
-        {scene === 'town' ? (
+        <primitive object={service.lighting(scene === 'observatory' ? 'observatory' : lookoutActive ? 'lookout' : 'town')} dispose={null} />
+        {townMounted.current && <group visible={scene === 'town'}>
+          <DuskAtmosphere visible={!lookoutActive} />
           <AssetBoundary key="town" fallback={<TownFallback />} onError={() => { useGLTF.clear(`${import.meta.env.BASE_URL}models/town.glb`); onAssetError(); }}>
-            <Suspense fallback={null}><ReadyScene onReady={onSceneReady}>{exportMode ? <TownSource /> : <ModelAsset file="town.glb" lookoutOnly={lookoutActive} />}</ReadyScene></Suspense>
+            <Suspense fallback={null}><ReadyScene onReady={markTownReady}>{exportMode ? <TownSource /> : <ModelAsset file="town.glb" lookoutOnly={lookoutActive} active={scene === 'town'} />}</ReadyScene></Suspense>
           </AssetBoundary>
-        ) : (
+          {townReady && <group visible={!lookoutActive}>
+            <FountainWater active={scene === 'town' && !lookoutActive} />
+            <AmbientFoliage active={scene === 'town' && !lookoutActive} />
+          </group>}
+          {layoutDebug && <TownLayoutOverlay player={playerPosition} />}
+        </group>}
+        {exportMode && scene === 'observatory' && (
           <AssetBoundary key="observatory" fallback={<ObservatoryFallback />} onError={() => { useGLTF.clear(`${import.meta.env.BASE_URL}models/observatory.glb`); onAssetError(); }}>
-            <Suspense fallback={null}><ReadyScene onReady={onSceneReady}>{exportMode ? <ObservatorySource /> : <ModelAsset file="observatory.glb" />}</ReadyScene></Suspense>
+            <Suspense fallback={null}><ReadyScene onReady={onSceneReady}><ObservatorySource /></ReadyScene></Suspense>
           </AssetBoundary>
         )}
-        {scene === 'town' && sceneReady && !lookoutActive && <FountainWater />}
-        {scene === 'town' && sceneReady && !lookoutActive && <AmbientFoliage />}
-        {scene === 'town' && layoutDebug && <TownLayoutOverlay player={playerPosition} />}
-        {scene === 'town' && lookoutActive && <LookoutHorizon />}
-        {scene === 'town' && lookoutActive && <pointLight position={[northLookout.x, 3, northLookout.z + 1]} intensity={2.4} distance={5} color="#EDBC70" />}
-        {scene === 'town' && lookoutActive && <AssetBoundary fallback={<group name="LookoutMoon" position={[northLookout.x, 15.3, lookoutMoonZ]}><mesh><sphereGeometry args={[3.6, 12, 8]} /><meshStandardMaterial color="#A0A0A4" roughness={0.92} /></mesh></group>} onError={onMoonAssetError}>
-          <Suspense fallback={null}>
-            <SketchfabMoon position={[northLookout.x, 15.3, lookoutMoonZ]} onReady={onMoonReady} />
-          </Suspense>
-        </AssetBoundary>}
+        {(['moon', 'observatory'] as const).map((destination) => destinations[destination].phase !== 'idle' && <group key={destination}
+          visible={destinations[destination].phase === 'ready' && (destination === 'moon' ? scene === 'town' && lookoutActive : scene === 'observatory')}>
+          <AssetBoundary key={destinations[destination].attempt} fallback={null} onError={(error) => {
+            useGLTF.clear(`${import.meta.env.BASE_URL}models/${destination === 'moon' ? 'majoras-moon' : 'observatory'}.glb`);
+            service.fail(destination, error);
+          }}>
+            <Suspense fallback={null}><DestinationModel destination={destination} service={service} active={destination === 'observatory' && scene === 'observatory'} /></Suspense>
+          </AssetBoundary>
+        </group>)}
         <Player position={playerPosition} spawn={spawn} scene={scene} session={session} enabled={enabled} touchMovement={touchMovement} onVisualState={onPlayerVisualState} />
         <FollowCamera position={playerPosition} spawn={spawn} scene={scene} active={active} lookoutActive={lookoutActive} />
-        <PrepareWorld ready={sceneReady && playerReady} onReady={onPrepared} onError={onFatalError} />
+        <PrepareWorld ready={sceneReady && playerReady} onReady={prepared} onError={onFatalError} />
         <InteractionTracker
           position={playerPosition}
           scene={scene}
@@ -244,7 +254,17 @@ export function WorldCanvas({ scene, spawn, session, active, playerReady, onPrep
           onNearestChange={onNearestChange}
           onActivate={onOpenPanel}
         />
-      </Canvas>
-    </div>
-  );
+  </>;
+}
+
+export function WorldCanvas(props: WorldCanvasProps) {
+  return <div className="world-canvas" aria-hidden="true">
+    <Canvas frameloop={props.paused ? 'never' : 'always'} shadows dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}
+      onCreated={({ gl }) => {
+        gl.setClearColor('#29213F', 0);
+        gl.domElement.addEventListener('webglcontextlost', (event) => { event.preventDefault(); props.onFatalError(); }, { once: true });
+      }}>
+      <WorldRuntime {...props} />
+    </Canvas>
+  </div>;
 }

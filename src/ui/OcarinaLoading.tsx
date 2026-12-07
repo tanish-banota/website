@@ -83,7 +83,6 @@ export function OcarinaLoading({ ready, failed, muted, onMute, onEnter, onRetry,
       : ready ? 'The town is ready. Enter whenever you like.' : 'Preparing the town…';
   return <main id={leaving ? undefined : 'main-content'} tabIndex={-1} ref={root} inert={leaving} aria-hidden={leaving} className={`ocarina-loading ${leaving ? 'departing' : ''}`} aria-labelledby="ocarina-title">
     <div className="ocarina-heading">
-      <p className="eyebrow">A moment before the adventure</p>
       <h1 id="ocarina-title">Song of Time</h1>
       <p>Play a melody while the town loads.</p>
     </div>
@@ -112,6 +111,5 @@ export function OcarinaLoading({ ready, failed, muted, onMute, onEnter, onRetry,
     </div>
     {failed && <button type="button" className="ocarina-reload" onClick={() => window.location.reload()}>Reload page</button>}
     <button type="button" className="ocarina-mute" aria-label={muted ? 'Unmute ocarina' : 'Mute ocarina'} aria-pressed={muted} onClick={onMute}>♪ &nbsp; Sound {muted ? 'off' : 'on'}</button>
-    <p className="ocarina-footnote">You can enter as soon as the town is ready.</p>
   </main>;
 }

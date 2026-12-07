@@ -138,7 +138,7 @@ try {
   await until(() => evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/models/town.glb'))"), 'production town GLB');
   await until(() => evaluate("window.__twilightPlayerVisualLoaded === true"), 'production character GLB');
   await until(() => evaluate("window.__twilightRenderInfo?.water === true"), 'runtime fountain water');
-  assert.match(await evaluate("document.querySelector('.world-overlay h1')?.textContent"), /quiet town/);
+  assert.equal(await evaluate("document.querySelector('.world-overlay h1') === null"), true);
   assert.equal((await state()).moon, false);
   assert.equal((await state()).water, true);
   await closeGuide();
@@ -159,10 +159,10 @@ try {
   // The portfolio route should not fetch the world bundle or GLBs.
   await navigate(`${production}?view=portfolio`, "Boolean(document.querySelector('#about-title'))");
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry => entry.name.includes('/models/town.glb'))"), false);
-  assert.equal(await evaluate("Boolean(document.querySelector('.site-footer'))"), true);
+  assert.equal(await evaluate("Boolean(document.querySelector('.site-footer'))"), false);
   await evaluate("document.querySelector('.view-control button:last-child')?.click()");
   await until(() => evaluate("Boolean(document.querySelector('.world-view'))"), 'world switch');
-  assert.equal(await evaluate("document.querySelector('.world-overlay') === null"), true);
+  assert.equal(await evaluate("document.querySelector('.world-overlay') === null"), false, 'a fresh page session shows the guide');
 
   // The diagnostic route changes only the test spawn; it still loads the shipped GLB.
   await navigate(`${production}?diagnostics=1`, 'Boolean(window.__twilightPlayerPosition && window.__twilightRenderInfo)');
@@ -268,9 +268,10 @@ try {
   await teleport(-3.7, -12.4);
   await prompt('Look at the moon');
   await pressInteraction();
-  await until(() => evaluate("Boolean(document.querySelector('.lookout-credit[role=status]') && window.__twilightRenderInfo?.moon)"), 'generated moon fallback');
-  await evaluate("document.querySelector('.lookout-controls button').click()");
-  await until(() => evaluate("!window.__twilightRenderInfo?.moon"), 'fallback moon return');
+  await until(() => evaluate("document.querySelector('.destination-pending')?.textContent.includes('could not be prepared')"), 'lookout preparation error');
+  assert.equal((await state()).moon, false);
+  await evaluate("Array.from(document.querySelectorAll('.destination-pending button')).find(button => button.textContent.includes('Cancel')).click()");
+  await until(() => evaluate("!document.querySelector('.destination-pending')"), 'failed lookout cancellation');
 
   // The observatory's model may also fail without trapping the player inside.
   await command('Network.setBlockedURLs', { urls: ['*observatory.glb'] });
@@ -279,13 +280,10 @@ try {
   await teleport(-8.3, -3.32);
   await prompt('Enter observatory');
   await pressInteraction();
-  await until(() => evaluate("Boolean(document.querySelector('.world-view.interior'))"), 'observatory fallback entry');
-  await evaluate("document.querySelector('.world-guide-reopen')?.click()");
-  await until(() => evaluate("Boolean(document.querySelector('.world-overlay [role=status]'))"), 'observatory asset fallback');
-  await teleport(0, 2.35);
-  await prompt('Exit observatory');
-  await pressInteraction();
-  await until(() => evaluate("!document.querySelector('.world-view.interior')"), 'observatory fallback exit');
+  await until(() => evaluate("document.querySelector('.destination-pending')?.textContent.includes('could not be prepared')"), 'observatory preparation error');
+  assert.equal((await state()).scene, 'town');
+  await evaluate("Array.from(document.querySelectorAll('.destination-pending button')).find(button => button.textContent.includes('Cancel')).click()");
+  await until(() => evaluate("!document.querySelector('.destination-pending') && !document.querySelector('.world-view.interior')"), 'failed observatory cancellation');
 
   // A required initial asset failure offers recovery and the HTML route.
   await command('Network.setBlockedURLs', { urls: ['*town.glb'] });

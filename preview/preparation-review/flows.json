@@ -1,0 +1,14 @@
+{
+  "results": [
+    "Town entered while both optional downloads were held",
+    "Early lookout retains view, locks movement, deduplicates, and Escape cancels intent",
+    "Portfolio cancels early observatory entry; background completion stays in portfolio; warm return preserves position; rendering pauses",
+    "Prepared interior and exit retain scene/camera behavior and hide the moon",
+    "An uncancelled early observatory request enters only after existing preparation finishes",
+    "Mobile/reduced-motion download failure retains town, supports cancel and successful retry"
+  ],
+  "requests": {
+    "moon": 1,
+    "interior": 1
+  }
+}

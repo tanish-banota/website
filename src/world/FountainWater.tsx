@@ -5,7 +5,7 @@ import { fountainPosition } from './fountainLayout';
 import { prefersReducedMotion, subscribeReducedMotion } from './reducedMotion';
 
 // Both water levels, streams, and ripples stay live outside the static GLB.
-export function FountainWater() {
+export function FountainWater({ active = true }: { active?: boolean }) {
   const ripples = useRef<Group>(null);
   const upperWater = useRef<Mesh>(null);
   const animationTime = useRef(0);
@@ -19,7 +19,7 @@ export function FountainWater() {
     });
   }), []);
   useFrame((_, delta) => {
-    if (!ripples.current || prefersReducedMotion()) return;
+    if (!active || !ripples.current || prefersReducedMotion()) return;
     animationTime.current += Math.min(delta, 0.05);
     const time = animationTime.current;
     if (upperWater.current) upperWater.current.position.y = 1.42 + Math.sin(time * 0.91 + 1) * 0.005;

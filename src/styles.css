@@ -170,3 +170,9 @@
   .project-dialog .dialog-close:hover:not(:active){color:#263750}
   .project-dialog.lunar-dialog .dialog-close:hover:not(:active){color:#f3ebdd}
 }
+
+.destination-pending{position:absolute;z-index:4;top:5rem;left:var(--world-inset,1rem);max-width:min(23rem,calc(100% - 2 * var(--world-inset,1rem)));padding:.8rem 1rem;border:1px solid #edbc7080;border-radius:4px;background:#263750f2;color:#f3ebdd;outline:none;box-shadow:none}
+.destination-pending p{margin:0 0 .6rem;font-size:.85rem;line-height:1.4}
+.destination-pending button{min-height:44px;margin-right:.6rem;padding:.45rem .8rem;border:1px solid #edbc7080;border-radius:3px;background:transparent;color:#f3ebdd}
+.destination-pending:focus{outline:none;box-shadow:none}
+.destination-pending button:hover{background:#665087}

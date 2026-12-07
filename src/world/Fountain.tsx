@@ -66,7 +66,9 @@ export function Fountain() {
     </mesh>
     {Array.from({ length: 20 }, (_, index) => ({ angle: index * Math.PI * 2 / 20, accent: index % 5 === 0 })).map(({ angle, accent }) => {
       const arc = Math.PI * 2 / 20;
-      return <group key={angle} rotation={[0, angle, 0]}>
+      // Torus arcs begin at +X. Offset by half their visible span so the
+      // accent bricks are centered on the four cardinal axes of the basin.
+      return <group key={angle} rotation={[0, angle - arc * 0.97 / 2, 0]}>
         <mesh position={[0, 0.62, 0]} rotation={[-Math.PI / 2, 0, 0]}
           material={accent ? stone : weathered} castShadow>
           <torusGeometry args={[1.2, 0.17, 6, 8, arc * 0.97]} />

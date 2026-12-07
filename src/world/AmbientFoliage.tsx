@@ -13,7 +13,7 @@ const sites: Array<[number, number, number]> = [
   [-11.35, 0, -4.45], [4.42, 0, 4.62], [-3.38, 0, 8.56],
 ];
 
-export function AmbientFoliage() {
+export function AmbientFoliage({ active = true }: { active?: boolean }) {
   const shoots = useRef<Group[]>([]);
   const animationTime = useRef(0);
   useEffect(() => subscribeReducedMotion((reduced) => {
@@ -24,7 +24,7 @@ export function AmbientFoliage() {
     }
   }), []);
   useFrame((_, delta) => {
-    if (prefersReducedMotion()) return;
+    if (!active || prefersReducedMotion()) return;
     animationTime.current += Math.min(delta, 0.05);
     const time = animationTime.current;
     shoots.current.forEach((shoot, index) => {

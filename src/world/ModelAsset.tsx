@@ -2,10 +2,11 @@ import { useLayoutEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Mesh } from 'three';
 import type { Group, Object3D } from 'three';
+import { measureWork } from './preparationDiagnostics';
 
-export function ModelAsset({ file, lookoutOnly = false }: { file: 'town.glb' | 'observatory.glb'; lookoutOnly?: boolean }) {
+export function ModelAsset({ file, lookoutOnly = false, active = true }: { file: 'town.glb' | 'observatory.glb'; lookoutOnly?: boolean; active?: boolean }) {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/${file}`);
-  const { model, originalVisibility, lookoutVisible } = useMemo(() => {
+  const { model, originalVisibility, lookoutVisible } = useMemo(() => measureWork(`instance.${file}`, () => {
     const copy = scene.clone(true);
     const originalVisibility = new Map<Object3D, boolean>();
     copy.traverse((object) => {
@@ -27,7 +28,7 @@ export function ModelAsset({ file, lookoutOnly = false }: { file: 'town.glb' | '
       for (let ancestor = lookout?.parent; ancestor; ancestor = ancestor.parent) lookoutVisible.add(ancestor);
     }
     return { model: copy, originalVisibility, lookoutVisible };
-  }, [scene, file]);
+  }), [scene, file]);
   useLayoutEffect(() => {
     if (file !== 'town.glb') return;
     model.traverse((object) => {
@@ -37,9 +38,12 @@ export function ModelAsset({ file, lookoutOnly = false }: { file: 'town.glb' | '
     });
   }, [model, file, lookoutOnly, originalVisibility, lookoutVisible]);
   useLayoutEffect(() => {
-    if (!import.meta.env.DEV) return;
+    if (!import.meta.env.DEV || !active) return;
     (window as Window & { __twilightRuntimeAsset?: Group }).__twilightRuntimeAsset = model;
-    return () => { delete (window as Window & { __twilightRuntimeAsset?: Group }).__twilightRuntimeAsset; };
-  }, [model]);
+    return () => {
+      const diagnostics = window as Window & { __twilightRuntimeAsset?: Group };
+      if (diagnostics.__twilightRuntimeAsset === model) delete diagnostics.__twilightRuntimeAsset;
+    };
+  }, [model, active]);
   return <primitive object={model} />;
 }

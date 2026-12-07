@@ -120,23 +120,14 @@ try {
     await page.waitForTimeout(250);
   };
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  let releaseInterior;
-  const interiorGate = new Promise((done) => { releaseInterior = done; });
-  await page.route('**/models/observatory.glb', async (route) => { await interiorGate; await route.continue(); });
   await setPosition(-8.3, -3.32);
   await page.getByText('Enter observatory', { exact: true }).waitFor();
   await page.locator('.world-view').focus();
   await page.keyboard.press('e');
-  await page.locator('.world-host[data-ready="false"]').waitFor({ state: 'attached' });
+  await page.waitForFunction(() => window.__twilightRenderInfo?.scene === 'observatory' && !document.querySelector('.destination-pending'), null, { timeout: 60000 });
   await page.getByRole('button', { name: 'View portfolio', exact: true }).first().click();
   await page.getByRole('button', { name: 'Explore town', exact: true }).click();
-  await page.getByRole('heading', { name: 'Song of Time' }).waitFor();
-  assert.equal(await page.getByRole('button', { name: 'Unmute ocarina' }).getAttribute('aria-pressed'), 'true', 'mute survives navigation');
-  releaseInterior();
-  await page.waitForFunction(() => document.querySelector('.ocarina-entry button')?.disabled === false, null, { timeout: 60000 });
-  await page.getByRole('button', { name: 'Enter town', exact: true }).click();
-  await page.locator('.ocarina-loading').waitFor({ state: 'detached' });
-  await page.unroute('**/models/observatory.glb');
+  assert.equal(await page.locator('.ocarina-loading').count(), 0, 'prepared interior warm return skips loading');
   await page.waitForFunction(() => window.__twilightRenderInfo?.scene === 'observatory' && !document.querySelector('.scene-loading'));
   await page.waitForTimeout(500);
   await page.getByRole('button', { name: 'View portfolio', exact: true }).first().click();
@@ -158,7 +149,7 @@ try {
   await page.getByRole('button', { name: 'View portfolio', exact: true }).first().click();
   await page.getByRole('button', { name: 'Explore town', exact: true }).click();
   await page.waitForFunction(() => !window.__twilightRenderInfo?.moon);
-  results.push('Observatory transitions and location retention, navigation during a pending scene load, persistent mute, lookout reveal and navigation cancellation, reduced motion');
+  results.push('Prepared observatory transitions and location retention, warm navigation, lookout reveal and navigation cancellation, reduced motion');
   assert.equal(requests.filter((path) => path.endsWith('/town.glb')).length, 1);
   assert.equal(requests.filter((path) => path.endsWith('/toon_link_animated.glb')).length, 1);
   for (let i = 0; i < 3; i++) {

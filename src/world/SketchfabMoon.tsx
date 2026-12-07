@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { Box3, Mesh, MeshStandardMaterial, Vector3 } from 'three';
 import type { Group } from 'three';
+import { measureWork } from './preparationDiagnostics';
 
 const moonFile = `${import.meta.env.BASE_URL}models/majoras-moon.glb`;
 
@@ -9,10 +10,10 @@ export function SketchfabMoon({ position, onReady }: { position: [number, number
   const { scene } = useGLTF(moonFile);
   const [model, setModel] = useState<Group | null>(null);
   useLayoutEffect(() => {
-    const copy = scene.clone(true);
+    const copy = measureWork('instance.moon.clone', () => scene.clone(true));
     const ownedMaterials = new Map<MeshStandardMaterial, MeshStandardMaterial>();
     try {
-      const bounds = new Box3().setFromObject(copy);
+      const bounds = measureWork('instance.moon.bounds', () => new Box3().setFromObject(copy));
       const center = bounds.getCenter(new Vector3());
       const size = bounds.getSize(new Vector3());
       const scale = 8.5 / Math.max(size.x, size.y, size.z);
