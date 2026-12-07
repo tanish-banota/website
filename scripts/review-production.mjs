@@ -167,7 +167,7 @@ try {
   // The diagnostic route changes only the test spawn; it still loads the shipped GLB.
   await navigate(`${production}?diagnostics=1`, 'Boolean(window.__twilightPlayerPosition && window.__twilightRenderInfo)');
   await closeGuide();
-  for (const [x, z, label] of [[0, 3.55, 'About Tanish'], [-6.1, 1.4, 'Event Finder'], [6.5, 0.65, 'Experience'], [8.6, 5.6, 'Contact']]) {
+  for (const [x, z, label] of [[0, 3.55, 'About Tanish'], [-6.1, 1.4, 'Event Finder'], [6.5, 0.65, 'Experience'], [11.24, -0.54, 'Training Grounds'], [8.6, 5.6, 'Contact']]) {
     await teleport(x, z);
     await prompt(label);
     await pressInteraction();

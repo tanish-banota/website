@@ -59,7 +59,7 @@ try {
       typeof node.extras?.twilightShadow?.cast === 'boolean' && typeof node.extras?.twilightShadow?.receive === 'boolean'),
     `${file} lost source shadow settings`);
     const requiredGroups = name === 'Town'
-      ? ['ClockTower', 'Fountain', 'FountainCrest', 'NorthLookout', 'ObservatoryExterior', 'TriangulatedDome', 'DomePanels', 'DomeRibs', 'ObservatoryDoor', 'RoofTelescope']
+      ? ['ClockTower', 'Fountain', 'FountainCrest', 'TrainingGrounds', 'NorthLookout', 'ObservatoryExterior', 'TriangulatedDome', 'DomePanels', 'DomeRibs', 'ObservatoryDoor', 'RoofTelescope']
       : ['ObservatoryInterior', 'ObservatoryFloor', 'InteriorStarDome', 'TiledLowerWall', 'StarPanels', 'DomeRibs', 'Telescope', 'Eyepiece', 'StarDisplay'];
     assert.ok(requiredGroups.every((group) => names.includes(group)), `${file} lost replaceable groups`);
     assert.ok(!names.includes('FountainWater'), `${file} contains runtime water`);

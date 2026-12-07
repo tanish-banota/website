@@ -1,9 +1,10 @@
 import type { ProjectId } from '../data/portfolio';
 import { northLookout } from './collision.ts';
 import { noticeBoard, postBox } from './townDecorationLayout.ts';
+import { trainingGrounds } from './trainingGroundsLayout.ts';
 
 export type SceneId = 'town' | 'observatory';
-export type PanelId = 'about' | 'experience' | 'contact' | ProjectId;
+export type PanelId = 'about' | 'experience' | 'contact' | 'training-grounds' | ProjectId;
 export type Destination = { type: 'panel'; id: PanelId } | { type: 'scene'; id: SceneId } | { type: 'lookout' };
 
 export type Anchor = {
@@ -21,6 +22,7 @@ export const anchors: Anchor[] = [
   { id: 'clock-square', scene: 'town', x: 0, z: 3.55, radius: 0.9, label: 'About Tanish', target: { type: 'panel', id: 'about' } },
   { id: 'notice-board', scene: 'town', ...noticeBoard.anchor, radius: 1.1, label: 'Event Finder', target: { type: 'panel', id: 'event-finder' } },
   { id: 'town-hall', scene: 'town', x: 6.5, z: 0.65, radius: 1.2, label: 'Experience', target: { type: 'panel', id: 'experience' } },
+  { id: 'training-grounds', scene: 'town', ...trainingGrounds.anchor, radius: trainingGrounds.interactionRadius, label: 'Training Grounds', target: { type: 'panel', id: 'training-grounds' } },
   { id: 'post-box', scene: 'town', ...postBox.anchor, radius: 1.05, label: 'Contact', target: { type: 'panel', id: 'contact' } },
   { id: 'observatory-door', scene: 'town', x: -8.3, z: -3.32, radius: 0.82, label: 'Enter observatory', target: { type: 'scene', id: 'observatory' } },
   { id: 'north-lookout', scene: 'town', ...northLookout, radius: 0.85, label: 'Look at the moon', target: { type: 'lookout' } },

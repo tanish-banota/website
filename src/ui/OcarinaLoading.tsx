@@ -109,7 +109,6 @@ export function OcarinaLoading({ ready, failed, muted, onMute, onEnter, onRetry,
       {failed ? <button type="button" onClick={onRetry}>Try again</button>
         : <button type="button" disabled={!ready || leaving} onClick={enter}>Enter town</button>}
     </div>
-    {failed && <button type="button" className="ocarina-reload" onClick={() => window.location.reload()}>Reload page</button>}
     <button type="button" className="ocarina-mute" aria-label={muted ? 'Unmute ocarina' : 'Mute ocarina'} aria-pressed={muted} onClick={onMute}>♪ &nbsp; Sound {muted ? 'off' : 'on'}</button>
   </main>;
 }

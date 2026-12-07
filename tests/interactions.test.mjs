@@ -24,7 +24,7 @@ test('anchors from another scene cannot be selected', () => {
 });
 
 test('town and interior anchors and transition spawns are clear of obstacles', () => {
-  assert.equal(anchors.filter((anchor) => anchor.scene === 'town').length, 6);
+  assert.equal(anchors.filter((anchor) => anchor.scene === 'town').length, 7);
   assert.equal(anchors.filter((anchor) => anchor.scene === 'observatory').length, 2);
   for (const anchor of anchors.filter((item) => item.scene === 'town')) {
     assert.equal(blocked(anchor.x, anchor.z, PLAYER_RADIUS, townObstacles, townBounds), false, anchor.id);

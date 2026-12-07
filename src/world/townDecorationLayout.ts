@@ -1,3 +1,5 @@
+import { trainingCollisions } from './trainingGroundsLayout.ts';
+
 export type DecorationPosition = [number, number, number];
 export type SolidFootprint = { x: number; z: number; radius: number } |
   { minX: number; maxX: number; minZ: number; maxZ: number };
@@ -8,7 +10,7 @@ type PlacedDecoration = { position: DecorationPosition; footprint: SolidFootprin
 // particular, these are not offsets inside the fountain's transform.
 export const plazaPlanters: PlacedDecoration[] = [
   { position: [-8.3, 0, -1.1], footprint: { x: -8.3, z: -1.1, radius: 0.4 }, visualRadius: 0.43 },
-  { position: [9.3, 0, 1.3], footprint: { x: 9.3, z: 1.3, radius: 0.4 }, visualRadius: 0.43 },
+  { position: [8.8, 0, -5.25], footprint: { x: 8.8, z: -5.25, radius: 0.4 }, visualRadius: 0.43 },
   { position: [-4.7, 0, 4.8], footprint: { x: -4.7, z: 4.8, radius: 0.4 }, visualRadius: 0.43 },
   { position: [4.6, 0, 5.1], footprint: { x: 4.6, z: 5.1, radius: 0.4 }, visualRadius: 0.43 },
 ];
@@ -22,7 +24,7 @@ export const lanterns: PlacedDecoration[] = [
 
 export const townTrees = [
   { position: [-11.25, 0, 2.6] as DecorationPosition, scale: 0.9, variant: 1, footprint: { x: -11.25, z: 2.6, radius: 0.22 } },
-  { position: [11.3, 0, 2.3] as DecorationPosition, scale: 0.85, variant: 2, footprint: { x: 11.3, z: 2.3, radius: 0.22 } },
+  { position: [11.3, 0, 3.5] as DecorationPosition, scale: 0.85, variant: 2, footprint: { x: 11.3, z: 3.5, radius: 0.22 } },
   { position: [4.8, 0, -7.5] as DecorationPosition, scale: 0.9, variant: 3, footprint: { x: 4.8, z: -7.5, radius: 0.22 } },
   { position: [10.6, 0, 7.4] as DecorationPosition, scale: 1.1, variant: 5, footprint: { x: 10.6, z: 7.4, radius: 0.25 } },
   { position: [-11.35, 0, -6.9] as DecorationPosition, scale: 0.82, variant: 4, footprint: { x: -11.35, z: -6.9, radius: 0.2 } },
@@ -55,10 +57,11 @@ export const plazaPlantingBands = [
   { x: -6.7, z: 4.85, angle: -0.33, length: 2.2 },
   { x: 6.6, z: 7.5, angle: 0.4, length: 1.9 },
   { x: -7.8, z: -0.7, angle: 0.35, length: 1.4 },
-  { x: 9.7, z: -1.2, angle: -0.32, length: 1.2 },
+  { x: 10.8, z: -6.4, angle: -0.32, length: 1.2 },
 ];
 
 export const decorationCollisions: SolidFootprint[] = [
+  ...trainingCollisions,
   ...plazaPlanters.map((item) => item.footprint),
   ...lanterns.map((item) => item.footprint),
   ...townTrees.map((item) => item.footprint),

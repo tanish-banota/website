@@ -1,0 +1,152 @@
+{
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140V GPU (8GB) (0x000064A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "assets": {
+    "town.glb": {
+      "bytes": 5066456,
+      "meshes": 155,
+      "materials": 93,
+      "textures": 0,
+      "opaque": 93,
+      "transparent": 0
+    },
+    "observatory.glb": {
+      "bytes": 630540,
+      "meshes": 56,
+      "materials": 43,
+      "textures": 4,
+      "opaque": 43,
+      "transparent": 0
+    },
+    "majoras-moon.glb": {
+      "bytes": 191756,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 1,
+      "opaque": 1,
+      "transparent": 0
+    },
+    "toon_link_animated.glb": {
+      "bytes": 2415508,
+      "meshes": 17,
+      "materials": 9,
+      "textures": 14,
+      "opaque": 5,
+      "transparent": 4
+    }
+  },
+  "sourceTownMeshes": {
+    "meshes": 171,
+    "casters": 91,
+    "receivers": 46
+  },
+  "runtimeTownMeshes": {
+    "meshes": 171,
+    "casters": 91,
+    "receivers": 46
+  },
+  "sourceInteriorMeshes": {
+    "meshes": 56,
+    "casters": 19,
+    "receivers": 18
+  },
+  "runtimeInteriorMeshes": {
+    "meshes": 56,
+    "casters": 19,
+    "receivers": 18
+  },
+  "town": {
+    "seconds": 5.005599999904633,
+    "fps": 57.73533642430599,
+    "drawCalls": 259,
+    "triangles": 176302,
+    "geometries": 239,
+    "textures": 42,
+    "heapBytes": 75286324
+  },
+  "sceneChanges": [
+    {
+      "scene": "town",
+      "calls": 255,
+      "triangles": 185404,
+      "geometries": 242,
+      "textures": 42,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -6.034999999999999,
+        17.888763427734375,
+        11.442955394045947
+      ]
+    },
+    {
+      "scene": "town",
+      "calls": 255,
+      "triangles": 185404,
+      "geometries": 242,
+      "textures": 42,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -6.034999999999999,
+        17.888763427734375,
+        11.442955394045947
+      ]
+    },
+    {
+      "scene": "observatory",
+      "calls": 100,
+      "triangles": 28646,
+      "geometries": 242,
+      "textures": 42,
+      "moon": false,
+      "water": false,
+      "camera": [
+        0,
+        5.1,
+        8.4
+      ],
+      "performance": {
+        "seconds": 5.011300000190735,
+        "fps": 60.06425478190163,
+        "drawCalls": 100,
+        "triangles": 28646,
+        "geometries": 242,
+        "textures": 42,
+        "heapBytes": 88281071
+      }
+    },
+    {
+      "scene": "town",
+      "calls": 255,
+      "triangles": 185404,
+      "geometries": 242,
+      "textures": 42,
+      "moon": false,
+      "water": true,
+      "camera": [
+        -6.034999999999999,
+        17.888763427734375,
+        11.442955394045947
+      ]
+    }
+  ],
+  "checks": {
+    "sourceAndRuntimeCaptured": true,
+    "worldFirstAndPortfolio": true,
+    "fountainCollisionAndAnchors": true,
+    "everyTownPanel": true,
+    "repeatedObservatoryLoops": 3,
+    "telescopePanel": true,
+    "lookoutEscapeAndButton": true,
+    "moonAndWaterIsolation": true,
+    "clearedInputAndCameraReturn": true,
+    "reducedMotion": true,
+    "moonAssetRecovery": true,
+    "observatoryAssetRecovery": true,
+    "failedAssetRecovery": true
+  }
+}

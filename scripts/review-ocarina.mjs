@@ -204,6 +204,7 @@ try {
   await page.unroute('**/models/town.glb');
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await page.waitForFunction(() => !document.querySelector('.ocarina-entry button')?.disabled && document.querySelector('.ocarina-entry button')?.textContent === 'Enter town', null, { timeout: 60000 });
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('navigation')[0].type), 'reload', 'Try again reloads the page');
   await page.getByRole('button', { name: 'View portfolio', exact: true }).first().click();
   await page.locator('#about-title').waitFor();
   results.push('Required-asset failure offers retry; retry recovers; portfolio remains accessible');

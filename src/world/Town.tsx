@@ -8,6 +8,7 @@ import { Bench, GardenPatch, ObservatoryGarden, PlazaBorders, Shrub, SouthernPla
 import { northLookout } from './collision';
 import { TownBoundary } from './TownBoundary';
 import { TownGround } from './TownGround';
+import { TrainingGrounds } from './TrainingGrounds';
 import { lanterns, noticeBench, noticeBoard, postBox, townTrees } from './townDecorationLayout';
 
 type Position = [number, number, number];
@@ -131,6 +132,7 @@ export function Town() {
       <PlazaPlanters />
       <group name="NoticeBoard"><NoticeBoard /></group>
       <group name="TownHall"><TownHall /></group>
+      <TrainingGrounds />
       <group name="PostBox"><PostBox /></group>
       <group name="ObservatoryExterior"><ObservatoryExterior /></group>
       <group name="TownScenery">
@@ -144,7 +146,7 @@ export function Town() {
         </group>
         <PlazaBorders />
         <group>
-          <GardenPatch position={[9.35, 0, -2.4]} size={0.85} />
+          <GardenPatch position={[10.8, 0, -4.8]} size={0.85} />
           <Shrub position={[11.65, 0, 2.8]} scale={0.8} />
         </group>
         <Shrub position={[5.8, 0, -8.2]} scale={0.85} />

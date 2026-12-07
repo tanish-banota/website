@@ -29,6 +29,7 @@ export type PortfolioData = {
   worldIntro: Record<'town' | 'observatory', { eyebrow: string; title?: string; description: string }>;
   projects: Project[];
   experience: Experience[];
+  personalPanels: Record<'training-grounds', { title: string; paragraphs: string[] }>;
   resumeHref: string | null;
 };
 
@@ -38,6 +39,15 @@ export const portfolio: PortfolioData = {
   affiliation: 'Rutgers University',
   intro: 'I build software projects and contribute to research, teaching, and student events at Rutgers University. Explore selected work and experience below.',
   email: 'banotatanish@gmail.com',
+  personalPanels: {
+    'training-grounds': {
+      title: 'Training Grounds',
+      paragraphs: [
+        'I’m a huge fan of exercise. I started taekwondo when I was around 10 and did it for about eight years, right up until I left for college. Around that time, I started getting into weightlifting, and getting a good workout in has become a great way to relieve stress.',
+        'I’m still proud that my first-ever bench press was 100 pounds. I try to train three times a week, and I enjoy it most with a friend (although our efficiency drops like crazy lmao).',
+      ],
+    },
+  },
   contactLinks: [
     { label: 'GitHub', href: 'https://github.com/tanish-banota' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tbanota/' },

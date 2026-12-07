@@ -28,13 +28,12 @@ function ViewSwitch({ isWorld, onPortfolio, onExplore }: { isWorld: boolean; onP
 export default function App() {
   const [view, setView] = useState<View>(() => new URLSearchParams(window.location.search).get('view') === 'portfolio' ? 'portfolio' : 'world');
   const [worldFailed, setWorldFailed] = useState(() => !webglAvailable());
-  const [attempt, setAttempt] = useState(0);
   const [started, setStarted] = useState(view === 'world');
   const [entry, dispatch] = useReducer(townEntry, initialEntry);
   const [muted, setMuted] = useState(false);
   const [revealing, setRevealing] = useState(false);
   const hasEntered = useRef(false);
-  // App owns the page-session snapshot even if recovery remounts the canvas.
+  // App owns the player snapshot throughout navigation in the current page.
   const session = useRef<WorldSession | null>(null);
   const focusPortfolio = useRef(false);
   const isWorld = view === 'world';
@@ -73,10 +72,7 @@ export default function App() {
     setView('world');
   };
   const retry = () => {
-    hasEntered.current = false;
-    dispatch('retry');
-    setAttempt((current) => current + 1);
-    setWorldFailed(!webglAvailable());
+    window.location.reload();
   };
 
   useLayoutEffect(() => {
@@ -108,13 +104,13 @@ export default function App() {
       <ViewSwitch isWorld={isWorld} onPortfolio={showPortfolio} onExplore={explore} />
     </div>}
     {started && !worldFailed && <div className={`world-host ${playable ? '' : 'world-inactive'}`} data-ready={entry.ready} inert={!playable || revealing} aria-hidden={!playable || revealing}>
-      <WorldErrorBoundary key={attempt} fallback={null} onError={markFailed}>
+      <WorldErrorBoundary fallback={null} onError={markFailed}>
         <Suspense fallback={null}>
           <WorldExperience active={playable && !revealing} session={session} onPreparing={markPreparing} onPrepared={markReady} onExit={showPortfolio} onFatalError={markFailed} />
         </Suspense>
       </WorldErrorBoundary>
     </div>}
-    {isWorld && (!entry.entered || worldFailed || revealing) && <OcarinaLoading key={attempt} ready={entry.ready} failed={worldFailed}
+    {isWorld && (!entry.entered || worldFailed || revealing) && <OcarinaLoading ready={entry.ready} failed={worldFailed}
       muted={muted} onMute={() => setMuted((value) => !value)} onEnter={requestEntry} onRetry={retry} leaving={playable} />}
     {!isWorld && <Portfolio />}
   </div>;
