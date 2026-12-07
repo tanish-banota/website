@@ -2,10 +2,23 @@ import { AmbientLight, DirectionalLight, Group, HemisphereLight, PointLight } fr
 import { duskLight } from './dusk.ts';
 import { northLookout } from './collision.ts';
 
-export type LightingMode = 'town' | 'lookout' | 'observatory';
+export type LightingMode = 'town' | 'lookout' | 'observatory' | 'house';
 // The visible scene and preparation stage use the same rigs, including their
 // owned shadow maps. No environment, material, or light rebuild on revisits.
 export function createWorldLighting(mode: LightingMode) {
+  if (mode === 'house') {
+    const rig = new Group(); rig.name = 'WorldLighting-house';
+    rig.add(new AmbientLight('#D9C9C8', 0.68), new HemisphereLight('#C9BDDD', '#896C50', 0.65));
+    const key = new DirectionalLight('#F5D2A0', 1.2);
+    key.position.set(-3, 8, 4); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.025; key.shadow.radius = 2;
+    Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 25 });
+    key.shadow.camera.updateProjectionMatrix(); rig.add(key, key.target);
+    for (const [x, y, z] of [[-1.5, 2, -3], [-0.7, 1.8, -2.85]]) {
+      const lamp = new PointLight('#EDBC70', 1.7, 6); lamp.position.set(x, y, z); rig.add(lamp);
+    }
+    return rig;
+  }
   const interior = mode === 'observatory';
   const rig = new Group();
   rig.name = `WorldLighting-${mode}`;

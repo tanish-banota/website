@@ -51,7 +51,7 @@ try {
         await page.waitForTimeout(450);
       };
       await place(6.5, 0.65);
-      await page.getByText('Experience', { exact: true }).waitFor();
+      await page.getByText('Enter house', { exact: true }).waitFor();
       await place(6.5, 1.65);
       await page.keyboard.down('d');
       await page.waitForFunction(() => window.__twilightPlayerPosition.current.x > 9.7, null, { timeout: 10000 });

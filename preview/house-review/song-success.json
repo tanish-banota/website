@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Completion before readiness keeps success visible after readiness, ignores repeated input, then enters on recording end",
+    "Recording ending before readiness waits with all notes highlighted, then enters",
+    "Real local recording after readiness: audible, natural ended event after 11576ms",
+    "Real local recording after readiness: muted, natural ended event after 11049ms",
+    "Audio fetch/play failure keeps a bounded visual success presentation and enters",
+    "Enabled Enter town skips playback and releases the recording; late ended events are harmless",
+    "Portfolio departure during playback releases audio, cancels entry, and preserves warm skipping",
+    "Reduced motion retains success duration and uses the existing reduced-motion entry"
+  ],
+  "errors": []
+}

@@ -27,6 +27,7 @@ import { DuskAtmosphere } from './DuskAtmosphere';
 import { installPreparationDiagnostics, measureAsync, measureWork } from './preparationDiagnostics';
 import { DestinationPreparation } from './DestinationPreparation';
 import type { PreparedDestination } from './DestinationPreparation';
+import { houseCamera } from './houseLayout';
 
 // Prepare the actual world, including the attached skinned player and runtime
 // water. One covered render also uploads geometry and builds shadow maps.
@@ -60,6 +61,7 @@ function PrepareWorld({ ready, onReady, onError }: { ready: boolean; onReady: ()
 
 const TownSource = lazy(() => import('./Town').then((module) => ({ default: module.Town })));
 const ObservatorySource = lazy(() => import('./Observatory').then((module) => ({ default: module.Observatory })));
+const HouseSource = lazy(() => import('./House').then((module) => ({ default: module.House })));
 const ModelAsset = lazy(() => import('./ModelAsset').then((module) => ({ default: module.ModelAsset })));
 const SketchfabMoon = lazy(() => import('./SketchfabMoon').then((module) => ({ default: module.SketchfabMoon })));
 
@@ -87,7 +89,7 @@ function ReflectionEnvironment({ sceneId }: { sceneId: SceneId }) {
       reflectionTarget.dispose();
     };
   }, [gl, scene]);
-  useEffect(() => { scene.environmentIntensity = sceneId === 'town' ? 0.22 : 0.35; }, [scene, sceneId]);
+  useEffect(() => { scene.environmentIntensity = sceneId === 'town' ? 0.22 : sceneId === 'house' ? 0.3 : 0.35; }, [scene, sceneId]);
   return null;
 }
 
@@ -134,9 +136,9 @@ function SceneCamera({ scene, spawn }: { scene: SceneId; spawn: Point }) {
   const { size } = useThree();
   const zoom = scene === 'town'
     ? townCameraZoom(size.width, size.height)
-    : Math.min(size.width / 9.3, size.height / 8.2);
-  const height = scene === 'town' ? 18 : interiorCameraPreset.height;
-  const depth = scene === 'town' ? 20 : interiorCameraPreset.depth;
+    : scene === 'house' ? Math.min(size.width / houseCamera.viewWidth, size.height / houseCamera.viewHeight) : Math.min(size.width / 9.3, size.height / 8.2);
+  const height = scene === 'town' ? 18 : scene === 'house' ? houseCamera.height : interiorCameraPreset.height;
+  const depth = scene === 'town' ? 20 : scene === 'house' ? houseCamera.depth : interiorCameraPreset.depth;
   return (
     <OrthographicCamera
       makeDefault
@@ -151,6 +153,7 @@ function SceneCamera({ scene, spawn }: { scene: SceneId; spawn: Point }) {
 type WorldCanvasProps = {
   scene: SceneId;
   spawn: Point;
+  spawnFacing: number;
   session: MutableRefObject<WorldSession | null>;
   active: boolean;
   playerReady: boolean;
@@ -182,11 +185,11 @@ function DestinationModel({ destination, service, active }: { destination: Prepa
     {destination === 'moon' ? <>
       <SketchfabMoon position={[northLookout.x, 15.3, lookoutMoonZ]} onReady={loaded} />
       <LookoutHorizon />
-    </> : <ReadyScene onReady={loaded}><ModelAsset file="observatory.glb" active={active} /></ReadyScene>}
+    </> : <ReadyScene onReady={loaded}><ModelAsset file={destination === 'house' ? 'house.glb' : 'observatory.glb'} active={active} /></ReadyScene>}
   </group>;
 }
 
-function WorldRuntime({ scene, spawn, session, active, playerReady, onPrepared, onPreparationService, enabled, sceneReady, touchMovement, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onSceneReady, onPlayerVisualState, onFatalError }: WorldCanvasProps) {
+function WorldRuntime({ scene, spawn, spawnFacing, session, active, playerReady, onPrepared, onPreparationService, enabled, sceneReady, touchMovement, lookoutActive, onNearestChange, onOpenPanel, onAssetError, onSceneReady, onPlayerVisualState, onFatalError }: WorldCanvasProps) {
   const { gl, scene: world } = useThree();
   const service = useMemo(() => new DestinationPreparation(gl, world), [gl, world]);
   const destinations = useSyncExternalStore(service.subscribe, service.getSnapshot);
@@ -204,11 +207,11 @@ function WorldRuntime({ scene, spawn, session, active, playerReady, onPrepared, 
   const layoutDebug = import.meta.env.DEV && new URLSearchParams(window.location.search).has('layout-debug');
   useEffect(() => {
     if (scene === 'town' && townReady) onSceneReady();
-    if (scene === 'observatory' && !exportMode) {
-      if (destinations.observatory.phase === 'ready') onSceneReady();
-      else void service.request('observatory').catch(onFatalError);
+    if (scene !== 'town' && !exportMode) {
+      if (destinations[scene].phase === 'ready') onSceneReady();
+      else void service.request(scene).catch(onFatalError);
     }
-  }, [scene, townReady, destinations.observatory.phase, exportMode, service, onSceneReady, onFatalError]);
+  }, [scene, townReady, destinations, exportMode, service, onSceneReady, onFatalError]);
   const prepared = useCallback(() => {
     onPrepared();
     if (!exportMode) service.startBackground();
@@ -218,7 +221,7 @@ function WorldRuntime({ scene, spawn, session, active, playerReady, onPrepared, 
         <SceneCamera scene={scene} spawn={spawn} />
         <ReflectionEnvironment sceneId={scene} />
         {diagnostics && <PerformanceProbe scene={scene} />}
-        <primitive object={service.lighting(scene === 'observatory' ? 'observatory' : lookoutActive ? 'lookout' : 'town')} dispose={null} />
+        <primitive object={service.lighting(scene !== 'town' ? scene : lookoutActive ? 'lookout' : 'town')} dispose={null} />
         {townMounted.current && <group visible={scene === 'town'}>
           <DuskAtmosphere visible={!lookoutActive} />
           <AssetBoundary key="town" fallback={<TownFallback />} onError={() => { useGLTF.clear(`${import.meta.env.BASE_URL}models/town.glb`); onAssetError(); }}>
@@ -235,16 +238,17 @@ function WorldRuntime({ scene, spawn, session, active, playerReady, onPrepared, 
             <Suspense fallback={null}><ReadyScene onReady={onSceneReady}><ObservatorySource /></ReadyScene></Suspense>
           </AssetBoundary>
         )}
-        {(['moon', 'observatory'] as const).map((destination) => destinations[destination].phase !== 'idle' && <group key={destination}
-          visible={destinations[destination].phase === 'ready' && (destination === 'moon' ? scene === 'town' && lookoutActive : scene === 'observatory')}>
+        {exportMode && scene === 'house' && <Suspense fallback={null}><ReadyScene onReady={onSceneReady}><HouseSource /></ReadyScene></Suspense>}
+        {(['moon', 'observatory', 'house'] as const).map((destination) => destinations[destination].phase !== 'idle' && <group key={destination}
+          visible={destinations[destination].phase === 'ready' && (destination === 'moon' ? scene === 'town' && lookoutActive : scene === destination)}>
           <AssetBoundary key={destinations[destination].attempt} fallback={null} onError={(error) => {
-            useGLTF.clear(`${import.meta.env.BASE_URL}models/${destination === 'moon' ? 'majoras-moon' : 'observatory'}.glb`);
+            useGLTF.clear(`${import.meta.env.BASE_URL}models/${destination === 'moon' ? 'majoras-moon' : destination}.glb`);
             service.fail(destination, error);
           }}>
-            <Suspense fallback={null}><DestinationModel destination={destination} service={service} active={destination === 'observatory' && scene === 'observatory'} /></Suspense>
+            <Suspense fallback={null}><DestinationModel destination={destination} service={service} active={scene === destination} /></Suspense>
           </AssetBoundary>
         </group>)}
-        <Player position={playerPosition} spawn={spawn} scene={scene} session={session} enabled={enabled} touchMovement={touchMovement} onVisualState={onPlayerVisualState} />
+        <Player position={playerPosition} spawn={spawn} spawnFacing={spawnFacing} scene={scene} session={session} enabled={enabled} touchMovement={touchMovement} onVisualState={onPlayerVisualState} />
         <FollowCamera position={playerPosition} spawn={spawn} scene={scene} active={active} lookoutActive={lookoutActive} />
         <PrepareWorld ready={sceneReady && playerReady} onReady={prepared} onError={onFatalError} />
         <InteractionTracker

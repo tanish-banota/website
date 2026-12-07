@@ -10,12 +10,13 @@ import type { Anchor, PanelId, SceneId } from './interactions';
 import type { MutableRefObject } from 'react';
 import { validSession, type WorldSession } from './worldSession';
 import type { DestinationPreparation, PreparedDestination } from './DestinationPreparation';
+import { houseReturnSpawn, houseSpawn } from './houseLayout';
 
 type Transition = 'idle' | 'cover' | 'reveal';
 export default function WorldExperience({ active, session, onPreparing, onPrepared, onExit, onFatalError }: { active: boolean; session: MutableRefObject<WorldSession | null>; onPreparing: () => void; onPrepared: () => void; onExit: () => void; onFatalError: () => void }) {
   const params = new URLSearchParams(window.location.search);
-  const devScene = import.meta.env.DEV && (params.get('asset-export') === 'observatory' || params.get('preview') === 'observatory')
-    ? 'observatory' : 'town';
+  const requestedScene = params.get('asset-export') ?? params.get('preview');
+  const devScene: SceneId = import.meta.env.DEV && (requestedScene === 'observatory' || requestedScene === 'house') ? requestedScene : 'town';
   const preview = import.meta.env.DEV ? params.get('preview') : null;
   const previewSpawn = preview === 'style-sample' ? { x: 4.4, z: -4.4 }
     : preview === 'observatory-exterior' ? { x: -7, z: -3.5 }
@@ -25,7 +26,8 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
   const [pageHidden, setPageHidden] = useState(() => document.hidden);
   const [initial] = useState(() => session.current ? validSession(session.current) : null);
   const [scene, setScene] = useState<SceneId>(initial?.scene ?? devScene);
-  const [spawn, setSpawn] = useState<Point>(initial?.position ?? (devScene === 'town' ? previewSpawn : observatorySpawn));
+  const [spawn, setSpawn] = useState<Point>(initial?.position ?? (devScene === 'town' ? previewSpawn : devScene === 'house' ? houseSpawn : observatorySpawn));
+  const [spawnFacing, setSpawnFacing] = useState(initial?.facing ?? (devScene === 'house' ? Math.PI : 0));
   const [transition, setTransition] = useState<Transition>('idle');
   const [assetError, setAssetError] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -36,6 +38,8 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
   const worldMain = useRef<HTMLElement>(null);
   const lookoutControls = useRef<HTMLElement>(null);
   const pendingScene = useRef<SceneId | null>(null);
+  const pendingSpawn = useRef<Point>(townReturnSpawn);
+  const pendingFacing = useRef(0);
   const preparation = useRef<DestinationPreparation | null>(null);
   const waiting = useRef<PreparedDestination | null>(null);
   const intent = useRef(0);
@@ -58,17 +62,19 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
   const beginSceneTransition = useCallback((next: SceneId) => {
     setLookoutActive(false);
     pendingScene.current = next;
+    pendingSpawn.current = next === 'house' ? houseSpawn : next === 'observatory' ? observatorySpawn : scene === 'house' ? houseReturnSpawn : townReturnSpawn;
+    pendingFacing.current = next === 'house' ? Math.PI : 0;
     setNearest(null);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setScene(next);
       setSceneReady(false);
-      setSpawn(next === 'town' ? townReturnSpawn : observatorySpawn);
+      setSpawn(pendingSpawn.current); setSpawnFacing(pendingFacing.current);
       setAssetError(false);
       pendingScene.current = null;
       return;
     }
     setTransition('cover');
-  }, []);
+  }, [scene]);
 
   const cancelPreparation = useCallback(() => {
     intent.current++; waiting.current = null; setPendingDestination(null);
@@ -86,7 +92,7 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
       if (ticket !== intent.current || !activeView.current) return;
       waiting.current = null; setPendingDestination(null);
       if (destination === 'moon') setLookoutActive(true);
-      else beginSceneTransition('observatory');
+      else beginSceneTransition(destination);
     }).catch(() => {
       if (ticket === intent.current && activeView.current) setPendingDestination({ destination, failed: true });
     });
@@ -95,7 +101,7 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
     if (waiting.current || pendingScene.current) return;
     if (anchor.target.type === 'lookout') requestDestination('moon');
     else if (anchor.target.type === 'panel') setActivePanel(anchor.target.id);
-    else if (anchor.target.id === 'observatory') requestDestination('observatory');
+    else if (anchor.target.id !== 'town') requestDestination(anchor.target.id);
     else beginSceneTransition('town');
   }, [requestDestination, beginSceneTransition]);
 
@@ -114,7 +120,7 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
       if (next) {
         setScene(next);
         setSceneReady(false);
-        setSpawn(next === 'town' ? townReturnSpawn : observatorySpawn);
+        setSpawn(pendingSpawn.current); setSpawnFacing(pendingFacing.current);
         setAssetError(false);
         pendingScene.current = null;
       }
@@ -186,8 +192,8 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
   };
 
   return <>
-    <main id={active ? 'main-content' : undefined} className={`world-view ${scene === 'observatory' ? 'interior' : ''} ${guideOpen ? '' : 'guide-closed'} ${lookoutActive ? 'lookout-mode' : ''} ${!active || pageHidden || activePanel !== null ? 'world-paused' : ''}`} ref={worldMain} tabIndex={-1}>
-      <WorldCanvas scene={scene} spawn={spawn} session={session} active={active} enabled={controlsEnabled} paused={!active || pageHidden || activePanel !== null} sceneReady={sceneReady} touchMovement={touchMovement}
+    <main id={active ? 'main-content' : undefined} className={`world-view ${scene !== 'town' ? 'interior' : ''} ${scene === 'house' ? 'house-interior' : ''} ${guideOpen ? '' : 'guide-closed'} ${lookoutActive ? 'lookout-mode' : ''} ${!active || pageHidden || activePanel !== null ? 'world-paused' : ''}`} ref={worldMain} tabIndex={-1}>
+      <WorldCanvas scene={scene} spawn={spawn} spawnFacing={spawnFacing} session={session} active={active} enabled={controlsEnabled} paused={!active || pageHidden || activePanel !== null} sceneReady={sceneReady} touchMovement={touchMovement}
         onPreparationService={receivePreparation}
         playerReady={playerVisualState === 'ready'} onPrepared={onPrepared}
         lookoutActive={lookoutActive && scene === 'town' && activePanel === null}
@@ -195,12 +201,12 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
         onAssetError={() => { setAssetError(true); setSceneReady(true); if (!active) onFatalError(); }} onSceneReady={markSceneReady}
         onPlayerVisualState={setPlayerVisualState} onFatalError={onFatalError} />
       {playerVisualState === 'loading' && <p className="asset-loading" role="status">Loading Link… Movement will be ready shortly.</p>}
-      {!sceneReady && !lookoutActive && <p className="asset-loading scene-loading" role="status">Loading {scene === 'town' ? 'the town' : 'the observatory'}…</p>}
+      {!sceneReady && !lookoutActive && <p className="asset-loading scene-loading" role="status">Loading {scene === 'town' ? 'the town' : scene === 'house' ? 'the house' : 'the observatory'}…</p>}
       {playerVisualState === 'failed' && <p className="asset-loading" role="status">Link could not load. A simple character is ready to explore.</p>}
       {pendingDestination && <section ref={waitingControls} tabIndex={-1} className="destination-pending" aria-label="Preparing destination">
         <p role="status">{pendingDestination.failed
-          ? `The ${pendingDestination.destination === 'moon' ? 'lookout' : 'observatory'} could not be prepared.`
-          : `Preparing the ${pendingDestination.destination === 'moon' ? 'lookout' : 'observatory'}…`}</p>
+          ? `The ${pendingDestination.destination === 'moon' ? 'lookout' : pendingDestination.destination} could not be prepared.`
+          : `Preparing the ${pendingDestination.destination === 'moon' ? 'lookout' : pendingDestination.destination}…`}</p>
         {pendingDestination.failed && <button type="button" onClick={() => {
           const destination = waiting.current;
           waiting.current = null;

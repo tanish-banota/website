@@ -2,6 +2,7 @@ import { boundaryCollision } from './townBoundaryLayout.ts';
 import { fountainPosition } from './fountainLayout.ts';
 import { decorationCollisions } from './townDecorationLayout.ts';
 import { northLookoutPoint } from './townPaths.ts';
+import { houseBounds, houseObstacles } from './houseLayout.ts';
 
 export type Point = { x: number; z: number };
 export type Rect = { minX: number; maxX: number; minZ: number; maxZ: number };
@@ -51,6 +52,13 @@ export function blocked(x: number, z: number, radius: number, obstacles: Obstacl
       z > obstacle.minZ - radius && z < obstacle.maxZ + radius;
   });
 }
+
+const movementByScene = {
+  town: { bounds: townBounds, obstacles: townObstacles },
+  observatory: { bounds: observatoryBounds, obstacles: observatoryObstacles },
+  house: { bounds: houseBounds, obstacles: houseObstacles },
+};
+export function sceneMovement(scene: keyof typeof movementByScene) { return movementByScene[scene]; }
 
 export function moveOnGround(position: Point, input: Point, delta: number, obstacles: Obstacle[], bounds: Rect, radius = PLAYER_RADIUS, speedMultiplier = 1): Point {
   const length = Math.hypot(input.x, input.z);

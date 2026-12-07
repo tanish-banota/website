@@ -175,3 +175,4 @@
 .destination-pending button{min-height:44px;margin-right:.6rem;padding:.45rem .8rem;border:1px solid #edbc7080;border-radius:3px;background:transparent;color:#f3ebdd}
 .destination-pending:focus{outline:none;box-shadow:none}
 .destination-pending button:hover{background:#665087}
+.world-view.house-interior{background:radial-gradient(ellipse at 50% 42%,#64514c 0%,#302b3d 75%)}

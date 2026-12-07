@@ -30,7 +30,7 @@ function shareableKey(material: Material): string | null {
 
 // All art in this group is stationary. Batching changes rendering only; the
 // movement system continues to use its independent, approved ground footprints.
-export function BatchedStaticKit({ children }: { children: ReactNode }) {
+export function BatchedStaticKit({ children, kit = 'Town' }: { children: ReactNode; kit?: 'Town' | 'House' }) {
   const root = useRef<Group>(null);
   useLayoutEffect(() => {
     const group = root.current;
@@ -74,13 +74,15 @@ export function BatchedStaticKit({ children }: { children: ReactNode }) {
       section.add(batch);
       batches.push(batch);
     }
-    if (import.meta.env.DEV) (window as Window & { __twilightTownKit?: Group }).__twilightTownKit = group;
+    const diagnostic = window as Window & { __twilightTownKit?: Group; __twilightHouseKit?: Group };
+    const key = kit === 'House' ? '__twilightHouseKit' : '__twilightTownKit';
+    if (import.meta.env.DEV) diagnostic[key] = group;
     return () => {
-      if (import.meta.env.DEV) delete (window as Window & { __twilightTownKit?: Group }).__twilightTownKit;
+      if (import.meta.env.DEV) delete diagnostic[key];
       for (const batch of batches) { batch.parent?.remove(batch); batch.geometry.dispose(); }
       for (const meshes of buckets.values()) meshes.forEach((mesh) => { mesh.visible = true; });
       for (const [mesh, material] of original) mesh.material = material;
     };
-  }, []);
+  }, [kit]);
   return <group ref={root}>{children}</group>;
 }

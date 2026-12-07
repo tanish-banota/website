@@ -1,12 +1,13 @@
 import { BackSide, DoubleSide, FrontSide, DirectionalLight, Group, Mesh, MeshDepthMaterial, OrthographicCamera, Scene, Texture, Vector4 } from 'three';
 import type { Material, Object3D, WebGLRenderer } from 'three';
 import { interiorCameraPreset } from './interiorCamera.ts';
+import { houseCamera } from './houseLayout.ts';
 import { northLookout } from './collision.ts';
 import { createWorldLighting } from './worldLighting.ts';
 import type { LightingMode } from './worldLighting';
 import { measureAsync, measureWork } from './preparationDiagnostics.ts';
 
-export type PreparedDestination = 'moon' | 'observatory';
+export type PreparedDestination = 'moon' | 'observatory' | 'house';
 export type PreparationPhase = 'idle' | 'loading' | 'preparing' | 'ready' | 'failed';
 type Slot = { phase: PreparationPhase; attempt: number; promise?: Promise<void>; resolve?: () => void; reject?: (error: unknown) => void };
 type Snapshot = Record<PreparedDestination, { phase: PreparationPhase; attempt: number }>;
@@ -14,8 +15,8 @@ type Snapshot = Record<PreparedDestination, { phase: PreparationPhase; attempt: 
 // One owner per existing canvas. Source assets remain in useGLTF's URL cache;
 // React owns persistent mutable instances. This owns jobs, rigs and warm shaders.
 export class DestinationPreparation {
-  private slots: Record<PreparedDestination, Slot> = { moon: { phase: 'idle', attempt: 0 }, observatory: { phase: 'idle', attempt: 0 } };
-  private snapshot: Snapshot = { moon: { phase: 'idle', attempt: 0 }, observatory: { phase: 'idle', attempt: 0 } };
+  private slots: Record<PreparedDestination, Slot> = { moon: { phase: 'idle', attempt: 0 }, observatory: { phase: 'idle', attempt: 0 }, house: { phase: 'idle', attempt: 0 } };
+  private snapshot: Snapshot = { moon: { phase: 'idle', attempt: 0 }, observatory: { phase: 'idle', attempt: 0 }, house: { phase: 'idle', attempt: 0 } };
   private listeners = new Set<() => void>();
   private rigs = new Map<LightingMode, Group>();
   private warmMaterials = new Map<Material, Material>();
@@ -35,7 +36,7 @@ export class DestinationPreparation {
     this.snapshot = { ...this.snapshot, [destination]: { phase: slot.phase, attempt: slot.attempt } };
     for (const listener of this.listeners) listener();
     if (new URLSearchParams(window.location.search).has('diagnostics')) {
-      (window as Window & { __twilightDestinationStatus?: Record<PreparedDestination, PreparationPhase> }).__twilightDestinationStatus = { moon: this.slots.moon.phase, observatory: this.slots.observatory.phase };
+      (window as Window & { __twilightDestinationStatus?: Record<PreparedDestination, PreparationPhase> }).__twilightDestinationStatus = { moon: this.slots.moon.phase, observatory: this.slots.observatory.phase, house: this.slots.house.phase };
     }
   }
   lighting(mode: LightingMode) {
@@ -77,6 +78,7 @@ export class DestinationPreparation {
     void (async () => {
       await this.yield(); void this.request('moon').catch(() => {});
       await this.yield(); void this.request('observatory').catch(() => {});
+      await this.yield(); void this.request('house').catch(() => {});
     })().catch(() => {});
   }
   retain() {
@@ -122,15 +124,18 @@ export class DestinationPreparation {
   }
   private async prepare(destination: PreparedDestination, root: Group) {
     await this.yield();
-    const mode = destination === 'moon' ? 'lookout' : 'observatory';
+    const mode = destination === 'moon' ? 'lookout' : destination;
     const stage = new Scene(); stage.name = `Preparation-${destination}`;
-    stage.environment = this.world.environment; stage.environmentIntensity = mode === 'observatory' ? 0.35 : 0.22;
+    stage.environment = this.world.environment; stage.environmentIntensity = mode === 'observatory' ? 0.35 : mode === 'house' ? 0.3 : 0.22;
     const rig = this.lighting(mode);
     const parent = root.parent;
     const camera = new OrthographicCamera(-10, 10, 10, -10, 0.1, 100);
     if (destination === 'moon') {
       camera.position.set(northLookout.x, 5.1, northLookout.z + 4.1);
       camera.lookAt(northLookout.x, 10.5, northLookout.z - 20.2);
+    } else if (destination === 'house') {
+      camera.position.set(0, houseCamera.height, houseCamera.depth);
+      camera.lookAt(0, houseCamera.targetHeight, houseCamera.targetZ);
     } else {
       camera.position.set(0, interiorCameraPreset.height, interiorCameraPreset.depth);
       camera.lookAt(0, interiorCameraPreset.targetHeight, interiorCameraPreset.targetZ);

@@ -1,0 +1,12 @@
+{
+  "results": [
+    "Desktop: cold/warm entry, inward spawn, three displays, exact copy/experience parity, panel locks, navigation, saved scene/facing, repeated exits and one asset/canvas",
+    "Mobile/reduced motion: cold/warm entry, inward spawn, three displays, exact copy/experience parity, panel locks, navigation, saved scene/facing, repeated exits and one asset/canvas",
+    "Held download retains exterior, locks inputs, supports Escape and portfolio cancellation, and reuses preparation on return",
+    "House asset failure retains town and recovers via the existing retry flow"
+  ],
+  "errors": [
+    "Could not load /models/house.glb: Failed to fetch",
+    "Could not load /models/house.glb: Failed to fetch"
+  ]
+}

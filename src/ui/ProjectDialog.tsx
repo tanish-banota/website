@@ -3,7 +3,7 @@ import { portfolio } from '../data/portfolio';
 import type { PanelId } from '../world/interactions';
 
 function PanelContent({ panel }: { panel: PanelId }) {
-  if (panel === 'training-grounds') {
+  if (panel === 'training-grounds' || panel === 'music' || panel === 'games') {
     return <>{portfolio.personalPanels[panel].paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</>;
   }
   const project = portfolio.projects.find((item) => item.id === panel);
@@ -67,7 +67,7 @@ export function ProjectDialog({ panel, onDismiss }: { panel: PanelId | null; onD
 
   if (!panel) return null;
   const project = portfolio.projects.find((item) => item.id === panel);
-  const heading = project?.title ?? (panel === 'training-grounds' ? portfolio.personalPanels[panel].title : panel === 'about' ? 'About' : panel === 'experience' ? 'Experience' : 'Contact');
+  const heading = project?.title ?? (panel === 'training-grounds' || panel === 'music' || panel === 'games' ? portfolio.personalPanels[panel].title : panel === 'about' ? 'About' : panel === 'experience' ? 'Experience' : 'Contact');
 
   const close = () => {
     onDismiss();

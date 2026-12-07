@@ -26,10 +26,10 @@ export type PortfolioData = {
   intro: string;
   email: string;
   contactLinks: Link[];
-  worldIntro: Record<'town' | 'observatory', { eyebrow: string; title?: string; description: string }>;
+  worldIntro: Record<'town' | 'observatory' | 'house', { eyebrow: string; title?: string; description: string }>;
   projects: Project[];
   experience: Experience[];
-  personalPanels: Record<'training-grounds', { title: string; paragraphs: string[] }>;
+  personalPanels: Record<'training-grounds' | 'music' | 'games', { title: string; paragraphs: string[] }>;
   resumeHref: string | null;
 };
 
@@ -40,6 +40,8 @@ export const portfolio: PortfolioData = {
   intro: 'I build software projects and contribute to research, teaching, and student events at Rutgers University. Explore selected work and experience below.',
   email: 'banotatanish@gmail.com',
   personalPanels: {
+    music: { title: 'Music & Cello', paragraphs: ['More about my time playing cello and the music I love is coming soon.'] },
+    games: { title: 'Games', paragraphs: ['Favorite games and what I’m currently playing are coming soon.'] },
     'training-grounds': {
       title: 'Training Grounds',
       paragraphs: [
@@ -55,12 +57,16 @@ export const portfolio: PortfolioData = {
   worldIntro: {
     town: {
       eyebrow: 'Town walk',
-      description: 'Walk with WASD or arrow keys. Press E when an interaction prompt appears.',
+      description: 'Walk with WASD or arrow keys. Press E when an interaction prompt appears. Enter the purple-roofed house for music, games, and experience.',
     },
     observatory: {
       eyebrow: 'Observatory',
       title: 'Look to the Moon.',
       description: 'Press E at the telescope to see Tranquility Base, or at the doorway to return to town.',
+    },
+    house: {
+      eyebrow: 'Inside the house',
+      description: 'Explore the cello, gaming desk, and experience journal. Press E near a display, or at the marked doorway to return to town.',
     },
   },
   projects: [

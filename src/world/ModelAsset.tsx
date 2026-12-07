@@ -4,7 +4,7 @@ import { Mesh } from 'three';
 import type { Group, Object3D } from 'three';
 import { measureWork } from './preparationDiagnostics';
 
-export function ModelAsset({ file, lookoutOnly = false, active = true }: { file: 'town.glb' | 'observatory.glb'; lookoutOnly?: boolean; active?: boolean }) {
+export function ModelAsset({ file, lookoutOnly = false, active = true }: { file: 'town.glb' | 'observatory.glb' | 'house.glb'; lookoutOnly?: boolean; active?: boolean }) {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/${file}`);
   const { model, originalVisibility, lookoutVisible } = useMemo(() => measureWork(`instance.${file}`, () => {
     const copy = scene.clone(true);

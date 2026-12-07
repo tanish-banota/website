@@ -6,6 +6,21 @@ import { DestinationPreparation } from '../src/world/DestinationPreparation.ts';
 globalThis.window = { location: { search: '' } };
 const tick = () => new Promise((done) => setImmediate(done));
 
+test('background preparation includes the house once and shares an early door request', async () => {
+  const service = new DestinationPreparation({}, new Scene());
+  service.yield = async () => {};
+  const earlyHouse = service.request('house');
+  service.startBackground(); service.startBackground();
+  await tick();
+  for (const destination of ['moon', 'observatory', 'house']) {
+    assert.deepEqual(service.getSnapshot()[destination], { phase: 'loading', attempt: 1 });
+  }
+  assert.equal(service.request('house'), earlyHouse);
+  // Background errors are observed even without an active visitor intent.
+  for (const destination of ['moon', 'observatory', 'house']) service.fail(destination, new Error('offline'));
+  await assert.rejects(earlyHouse, /offline/);
+});
+
 test('background and interaction requests share work, with independent destination readiness', async () => {
   const service = new DestinationPreparation({}, new Scene());
   let finish;

@@ -5,7 +5,7 @@ import { AnimationMixer, Box3, Group, SkinnedMesh, Vector3 } from 'three';
 import type { AnimationAction, AnimationClip, Object3D } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { moveOnGround, observatoryBounds, observatoryObstacles, PLAYER_RADIUS, SPRINT_MULTIPLIER, townBounds, townObstacles, WALK_SPEED } from './collision';
+import { moveOnGround, sceneMovement, PLAYER_RADIUS, SPRINT_MULTIPLIER, WALK_SPEED } from './collision';
 import type { Point } from './collision';
 import type { SceneId } from './interactions';
 import { useInput } from './useInput';
@@ -83,7 +83,7 @@ function prepareCharacter(root: Object3D, clips: AnimationClip[]): CharacterVisu
   }
 }
 
-export function Player({ position, spawn, scene, session, enabled, touchMovement, onVisualState }: { position: MutableRefObject<Point>; spawn: Point; scene: SceneId; session: MutableRefObject<WorldSession | null>; enabled: boolean; touchMovement: MutableRefObject<Point>; onVisualState: (state: 'ready' | 'failed') => void }) {
+export function Player({ position, spawn, spawnFacing, scene, session, enabled, touchMovement, onVisualState }: { position: MutableRefObject<Point>; spawn: Point; spawnFacing: number; scene: SceneId; session: MutableRefObject<WorldSession | null>; enabled: boolean; touchMovement: MutableRefObject<Point>; onVisualState: (state: 'ready' | 'failed') => void }) {
   const model = useRef<Group>(null);
   const walkingBlend = useRef(0);
   const appliedBlend = useRef(0);
@@ -91,9 +91,6 @@ export function Player({ position, spawn, scene, session, enabled, touchMovement
   const [failed, setFailed] = useState(false);
   const keys = useInput(enabled);
   const reducedMotion = useRef(false);
-  const initialFacing = useRef(session.current?.facing ?? 0);
-  const initialSpawn = useRef(spawn);
-  const initialScene = useRef(scene);
 
   useEffect(() => {
     let active = true;
@@ -156,12 +153,12 @@ export function Player({ position, spawn, scene, session, enabled, touchMovement
   useLayoutEffect(() => {
     position.current = { ...spawn };
     model.current?.position.set(spawn.x, 0, spawn.z);
-    const facing = spawn === initialSpawn.current && scene === initialScene.current ? initialFacing.current : 0;
+    const facing = spawnFacing;
     if (model.current) model.current.rotation.y = facing;
     session.current = validSession({ scene, position: spawn, facing });
     walkingBlend.current = 0;
     appliedBlend.current = Number.NaN;
-  }, [position, spawn, scene, session]);
+  }, [position, spawn, spawnFacing, scene, session]);
 
   useLayoutEffect(() => {
     if (enabled) return;
@@ -182,8 +179,7 @@ export function Player({ position, spawn, scene, session, enabled, touchMovement
     const inputZ = enabled ? Number(held.down) - Number(held.up) + touch.z : 0;
     const before = position.current;
     if (inputX !== 0 || inputZ !== 0) {
-      const obstacles = scene === 'town' ? townObstacles : observatoryObstacles;
-      const bounds = scene === 'town' ? townBounds : observatoryBounds;
+      const { obstacles, bounds } = sceneMovement(scene);
       position.current = moveOnGround(before, { x: inputX, z: inputZ }, delta, obstacles, bounds, PLAYER_RADIUS, held.sprint ? SPRINT_MULTIPLIER : 1);
     }
     const displacement = Math.hypot(position.current.x - before.x, position.current.z - before.z);

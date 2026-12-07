@@ -45,6 +45,7 @@ try {
   for (const [name, file, global] of [
     ['Town', 'town.glb', '__twilightTownKit'],
     ['Observatory', 'observatory.glb', '__twilightObservatoryKit'],
+    ['House', 'house.glb', '__twilightHouseKit'],
   ]) {
     await command('Page.navigate', { url: `${appUrl}?asset-export=${name.toLowerCase()}` });
     await until(() => evaluate(`Boolean(window.${global})`), `${name} source kit`);
@@ -60,7 +61,8 @@ try {
     `${file} lost source shadow settings`);
     const requiredGroups = name === 'Town'
       ? ['ClockTower', 'Fountain', 'FountainCrest', 'TrainingGrounds', 'NorthLookout', 'ObservatoryExterior', 'TriangulatedDome', 'DomePanels', 'DomeRibs', 'ObservatoryDoor', 'RoofTelescope']
-      : ['ObservatoryInterior', 'ObservatoryFloor', 'InteriorStarDome', 'TiledLowerWall', 'StarPanels', 'DomeRibs', 'Telescope', 'Eyepiece', 'StarDisplay'];
+      : name === 'House' ? ['HouseInterior', 'Cello', 'GamingMonitor', 'OpenJournal', 'ExperienceTimeline', 'HouseExit']
+        : ['ObservatoryInterior', 'ObservatoryFloor', 'InteriorStarDome', 'TiledLowerWall', 'StarPanels', 'DomeRibs', 'Telescope', 'Eyepiece', 'StarDisplay'];
     assert.ok(requiredGroups.every((group) => names.includes(group)), `${file} lost replaceable groups`);
     assert.ok(!names.includes('FountainWater'), `${file} contains runtime water`);
     assert.ok(!names.includes('LookoutMoon'), `${file} contains the runtime moon`);
