@@ -47,7 +47,7 @@ npm run preview
 | Leave the moon lookout | Escape or **Return to town** |
 | Switch to the HTML portfolio | **View portfolio** in the upper right |
 
-The town guide can be closed and reopened with **Show town guide**. Once dismissed, it stays closed on later town visits until reopened. Project dialogs manage focus, and movement keys clear when a panel, scene transition, or lookout view takes control. Reduced-motion preferences shorten or remove camera, scene, star, and walking animation.
+Closing the town guide removes it without leaving a reopen button. Its dismissal is remembered on later town visits. Project dialogs manage focus, and movement keys clear when a panel, scene transition, or lookout view takes control. Reduced-motion preferences shorten or remove camera, scene, star, and walking animation.
 
 The player starts at the southern entrance. The observatory door, telescope eyepiece, and exit form a repeatable loop. The northern lookout is beyond the clock tower near the top edge of the exterior map; the faced moon loads only after pressing E there. During that view, the player and terrace remain visible while the other town scenery is hidden. Town movement is flat X/Z, so steps and raised details are decorative. The fountain basin and substantial props have collision footprints, with walkable routes around them.
 

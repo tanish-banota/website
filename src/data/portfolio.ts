@@ -26,7 +26,7 @@ export type PortfolioData = {
   intro: string;
   email: string;
   contactLinks: Link[];
-  worldIntro: Record<'town' | 'observatory', { eyebrow: string; title: string; description: string }>;
+  worldIntro: Record<'town' | 'observatory', { eyebrow: string; title?: string; description: string }>;
   projects: Project[];
   experience: Experience[];
   resumeHref: string | null;
@@ -45,8 +45,7 @@ export const portfolio: PortfolioData = {
   worldIntro: {
     town: {
       eyebrow: 'Town walk',
-      title: 'A quiet town at twilight.',
-      description: 'Walk with WASD or arrow keys. Press E near the observatory door to go inside.',
+      description: 'Walk with WASD or arrow keys. Press E when an interaction prompt appears.',
     },
     observatory: {
       eyebrow: 'Observatory',

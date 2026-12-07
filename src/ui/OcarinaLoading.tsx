@@ -47,11 +47,15 @@ export function OcarinaLoading({ ready, failed, muted, onMute, onEnter, onRetry,
   }, []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.target instanceof Element && event.target.closest('input,textarea,select,a,[contenteditable],button:not(.ocarina-note):not(.ocarina-key)')) return;
+      if (leaving || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof Element && event.target.closest('input,textarea,select,a,[contenteditable],button:not(.ocarina-note):not(.ocarina-key):not(.ocarina-mute)')) return;
       if (!melody.includes(event.key as NoteKey)) return;
       event.preventDefault();
-      if (!event.repeat) play(event.key as NoteKey);
+      if (event.repeat) return;
+      // Arrow keys resume the instrument after using its controls. Keep normal
+      // button focus for Tab/Space/Enter until the visitor chooses to play.
+      root.current?.focus({ preventScroll: true });
+      play(event.key as NoteKey);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('blur', pauseOcarina);
@@ -62,7 +66,7 @@ export function OcarinaLoading({ ready, failed, muted, onMute, onEnter, onRetry,
       window.removeEventListener('blur', pauseOcarina);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [play]);
+  }, [play, leaving]);
   useEffect(() => { if (muted || leaving) pauseOcarina(); }, [muted, leaving]);
   useEffect(() => { successPlayback.current?.setMuted(muted); }, [muted]);
   useEffect(() => { if (leaving) successPlayback.current?.cancel(); }, [leaving]);

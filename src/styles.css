@@ -161,3 +161,12 @@
   .ocarina-entry p{font-size:.8rem}
   .ocarina-entry button{padding:.75rem 1rem}
 }
+
+/* Close controls are quiet at rest; keyboard focus remains visibly outlined. */
+.world-guide-close,.project-dialog .dialog-close{border-color:transparent}
+.world-guide-close{background:transparent}
+@media(hover:none){
+  .world-guide-close:hover:not(:active),.project-dialog .dialog-close:hover:not(:active){background:transparent}
+  .project-dialog .dialog-close:hover:not(:active){color:#263750}
+  .project-dialog.lunar-dialog .dialog-close:hover:not(:active){color:#f3ebdd}
+}

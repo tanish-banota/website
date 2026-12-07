@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Click mute → arrow keys play immediately and remove toggle focus ring",
+    "Space and Enter still toggle sound with button focus retained",
+    "Mute changes preserve melody progress",
+    "Held arrows do not repeat",
+    "Focused inputs and navigation buttons remain unaffected",
+    "Song completion and portfolio exit still work"
+  ],
+  "errors": []
+}

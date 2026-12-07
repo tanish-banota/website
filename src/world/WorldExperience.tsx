@@ -169,10 +169,6 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
     }
     requestAnimationFrame(() => worldMain.current?.focus({ preventScroll: true }));
   };
-  const showGuide = () => {
-    setGuideOpen(true);
-    requestAnimationFrame(() => worldMain.current?.focus({ preventScroll: true }));
-  };
 
   return <>
     <main id={active ? 'main-content' : undefined} className={`world-view ${scene === 'observatory' ? 'interior' : ''} ${guideOpen ? '' : 'guide-closed'} ${lookoutActive ? 'lookout-mode' : ''} ${!active || pageHidden || activePanel !== null ? 'world-paused' : ''}`} ref={worldMain} tabIndex={-1}>
@@ -195,12 +191,12 @@ export default function WorldExperience({ active, session, onPreparing, onPrepar
       </section> : guideOpen ? <div className="world-overlay" id="town-guide">
         <button type="button" className="world-guide-close" onClick={closeGuide} aria-label="Close town guide">×</button>
         <p className="eyebrow">{portfolio.worldIntro[scene].eyebrow}</p>
-        <h1>{portfolio.worldIntro[scene].title}</h1>
+        {portfolio.worldIntro[scene].title && <h1>{portfolio.worldIntro[scene].title}</h1>}
         <p className="keyboard-guide">{portfolio.worldIntro[scene].description} Hold Shift to sprint.</p>
-        <p className="touch-guide">Drag the joystick to walk. Tap Interact near {scene === 'town' ? 'a landmark' : 'the telescope or door'}.</p>
+        <p className="touch-guide">Drag the joystick to walk. Tap Interact when an interaction prompt appears.</p>
         {assetError && <p role="status">Scene detail failed to load. Landmarks and interactions remain available.</p>}
         <button type="button" className="primary-button" onClick={onExit}>View portfolio</button>
-      </div> : <button type="button" className="world-guide-reopen" onClick={showGuide}>Show town guide</button>}
+      </div> : null}
       {controlsEnabled && <><Hud nearest={nearest} /><TouchControls movement={touchMovement} nearest={nearest} onInteract={activateAnchor} /></>}
       <div className={`scene-fade ${transition}`} aria-hidden="true" onTransitionEnd={handleFadeEnd} />
     </main>
