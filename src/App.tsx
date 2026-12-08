@@ -26,6 +26,28 @@ function ViewSwitch({ isWorld, onPortfolio, onExplore }: { isWorld: boolean; onP
 }
 
 export default function App() {
+  // Prefer desktop controls on hybrid laptops, even when touch is primary.
+  const [touchInput, setTouchInput] = useState(() => window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches);
+  const keyboardUsed = useRef(false);
+  useLayoutEffect(() => {
+    const coarse = window.matchMedia('(pointer: coarse)');
+    const fine = window.matchMedia('(any-pointer: fine)');
+    const updateInput = () => setTouchInput(coarse.matches && !fine.matches && !keyboardUsed.current);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing) return;
+      keyboardUsed.current = true;
+      setTouchInput(false);
+    };
+    updateInput();
+    coarse.addEventListener('change', updateInput);
+    fine.addEventListener('change', updateInput);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      coarse.removeEventListener('change', updateInput);
+      fine.removeEventListener('change', updateInput);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
+  }, []);
   const [view, setView] = useState<View>(() => new URLSearchParams(window.location.search).get('view') === 'portfolio' ? 'portfolio' : 'world');
   const [worldFailed, setWorldFailed] = useState(() => !webglAvailable());
   const [started, setStarted] = useState(view === 'world');
@@ -83,7 +105,7 @@ export default function App() {
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [view]);
 
-  return <div className={`site-shell ${isWorld ? 'world-mode' : ''}`}>
+  return <div className={`site-shell ${isWorld ? 'world-mode' : ''}`} data-input-mode={touchInput ? 'touch' : 'keyboard'}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     {!isWorld ? <header className="site-header">
         <a className="brand" href="#about" onClick={showPortfolio} aria-label={`${portfolio.name}, portfolio home`}>

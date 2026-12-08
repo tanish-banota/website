@@ -65,7 +65,7 @@
 
 /* Touch controls stay at the playfield edges and leave the center visible. */
 .touch-controls,.touch-guide{display:none}
-@media(pointer:coarse){
+.site-shell[data-input-mode="touch"]{
   .touch-controls{position:absolute;z-index:4;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));left:max(1rem,env(safe-area-inset-left));display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;pointer-events:none}
   .touch-controls button{display:grid;place-items:center;border:1px solid #edbc70b8;background:#263750e8;color:#f3ebdd;box-shadow:0 6px 18px #17122380;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
   .touch-controls button:active{background:#edbc70;color:#263750}
@@ -83,9 +83,11 @@
   .world-overlay{top:5.25rem;bottom:auto;max-height:calc(100svh - 15rem)}
 }
 @media(pointer:coarse) and (max-height:620px){
+  .site-shell[data-input-mode="touch"]{
   .world-overlay{max-height:calc(100svh - 13rem)}
   .touch-joystick{width:112px;height:112px}
   .touch-interact{height:55px}
+  }
 }
 
 /* Lightweight HTML entry over the retained, paused town canvas. */
@@ -130,7 +132,7 @@
 .ocarina-key{display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px solid #edbc70;border-radius:50%;background:#33283f;color:#f3ebdd}
 .ocarina-key:active{background:#edbc70;color:#29213f}
 .ocarina-key:disabled{opacity:.5;cursor:default}
-@media(max-width:650px),(pointer:coarse){
+.site-shell[data-input-mode="touch"]{
   .ocarina-touch-help{display:inline}
   .ocarina-keyboard-help{display:none}
   .ocarina-touch-keys{display:flex;justify-content:center;gap:1.25rem;border:0;padding:0;margin:0 0 1.1rem;min-width:0}
